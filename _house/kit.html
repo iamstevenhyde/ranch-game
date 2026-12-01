@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Kit</title>
+<meta name="description" content="Every shared part of the MBA 546 game look, in both themes, with the five shared screens mocked up for a made-up game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="house.css">
+<script src="house.js"></script>
+<style>
+  /* Night Market, the kit's own made-up game. Plum, used nowhere real. */
+  :root { --world: #8a4f7d; }
+
+  /* gallery chrome (kit.html only) */
+  .gal-top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--s3) var(--gutter); display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+  .gal-top h1 { font-size: var(--t2); margin: 0; flex: 1 1 auto; }
+  .gal-top .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: var(--r1); overflow: hidden; }
+  .gal-top .seg .btn { min-height: 2.25rem; border: 0; border-radius: 0; font-size: var(--t-1); padding: 0 var(--s3); }
+  .gal-top .seg .btn + .btn { border-left: 1px solid var(--line2); }
+  .gal-top .seg .btn.sel { background: var(--ink); color: var(--bg); box-shadow: none; }
+  .gal { max-width: 80rem; margin: 0 auto; padding: var(--s4) var(--gutter) var(--s7); }
+  .gal > section { margin: var(--s6) 0; }
+  .gal > section > h2 { border-top: 2px solid var(--ink); padding-top: var(--s3); display: flex; align-items: baseline; gap: var(--s3); }
+  .gal > section > h2 .k { font-size: var(--t-1); }
+  .gal .lede { color: var(--mute); max-width: 44rem; margin-bottom: var(--s4); }
+  .demo { margin: var(--s5) 0; }
+  .demo > h3 { font-size: var(--t1); margin: 0 0 var(--s2); display: flex; gap: var(--s3); align-items: baseline; }
+  .demo > h3 code { font: var(--t-1)/1 var(--font-mono); color: var(--mute); font-weight: 400; }
+  .demo .use { color: var(--mute); font-size: var(--t-1); margin: 0 0 var(--s3); max-width: 44rem; }
+  .pair { display: grid; gap: var(--s3); grid-template-columns: 1fr; }
+  .pane { padding: var(--s4); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r2); min-width: 0; }
+  .pane .lab-theme { font: var(--t-1)/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); margin: 0 0 var(--s3); }
+  @media (min-width: 52rem) { .pair { grid-template-columns: 1fr 1fr; } }
+
+  /* swatches, type, spacing */
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: var(--s3); }
+  .sw > div { border: 1px solid var(--line); border-radius: var(--r1); overflow: hidden; }
+  .sw > div i { display: block; height: 3.5rem; }
+  .sw > div span { display: block; padding: var(--s2); font: var(--t-1)/1.3 var(--font-mono); }
+  .sw > div span b { display: block; font-family: var(--font-body); font-weight: 700; }
+  .type p { margin: 0 0 var(--s2); }
+  .type .sample-head { font-family: var(--font-head); font-weight: 600; letter-spacing: -.01em; line-height: 1.1; }
+  .spacing { display: flex; gap: var(--s3); align-items: flex-end; flex-wrap: wrap; }
+  .spacing i { display: block; background: var(--ink); }
+  .spacing div { text-align: center; font: var(--t-1)/1.4 var(--font-mono); color: var(--mute); }
+
+  /* phone frames for the five screens */
+  .phones { display: grid; gap: var(--s4); grid-template-columns: 1fr; justify-items: center; }
+  @media (min-width: 52rem) { .phones { grid-template-columns: 1fr 1fr; } }
+  .phone { width: min(360px, 100%); height: 720px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--line2); border-radius: 1.5rem; background: var(--bg); color: var(--ink); position: relative; }
+  .phone .screen { min-height: 100%; }
+  .phone .lab-theme { position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--s2); pointer-events: none; }
+  .phone .toast { position: sticky; bottom: 4.5rem; display: inline-block; margin: 0 auto; transform: none; opacity: 1; pointer-events: none; }
+  .phone .toast-anchor { text-align: center; position: sticky; bottom: 4.5rem; z-index: 6; height: 0; }
+
+  /* standalone screen view: kit.html?screen=play&theme=dark */
+  body.solo .gal-top, body.solo .gal { display: none; }
+
+  /* mock art: a lantern-row pattern in card tones, standing in for an image */
+  .art.mock { display: grid; place-items: center; background: repeating-linear-gradient(135deg, var(--card2) 0 .75rem, var(--bg) .75rem 1.5rem); border: 1px solid var(--line); color: var(--mute); font: 500 var(--t3)/1 var(--font-head); font-style: italic; }
+  .stalls { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .stalls .card { padding: var(--s3); }
+  .stalls .card .art { aspect-ratio: 4 / 3; margin-bottom: var(--s2); }
+  .stalls .card b { display: block; }
+  .stalls .card .money { font-size: var(--t-1); }
+  .dials { display: flex; gap: var(--s4); justify-content: space-around; margin: var(--s4) 0; }
+  .wallet-chart { display: grid; gap: var(--s2); }
+  .seasonbar { display: grid; grid-template-columns: 4rem 1fr 4.5rem; gap: var(--s3); align-items: center; font-size: var(--t-1); }
+</style>
+</head>
+<body>
+
+<header class="gal-top">
+  <h1>House kit <span class="mute" style="font-family:var(--font-body);font-weight:400;font-size:var(--t-1)">MBA 546 games, shared look</span></h1>
+  <div class="seg" role="group" aria-label="Page theme">
+    <button class="btn" data-theme-set="light">Paper</button>
+    <button class="btn" data-theme-set="dark">Night</button>
+    <button class="btn" data-theme-set="auto">Device</button>
+  </div>
+</header>
+
+<main class="gal">
+
+<section id="tokens">
+  <h2>Tokens <span class="k">house.css section 1</span></h2>
+  <p class="lede">Every game uses these and nothing else. Rust is one action per screen. Green and red appear only when money moves. The world color is each game's single identity mark; here it is Night Market's plum.</p>
+  <div class="pair">
+    <div class="pane" data-theme="light">
+      <p class="lab-theme">Paper</p>
+      <div class="sw">
+        <div><i style="background:var(--bg)"></i><span><b>Paper</b>--bg #faf7f0</span></div>
+        <div><i style="background:var(--card)"></i><span><b>Card</b>--card</span></div>
+        <div><i style="background:var(--ink)"></i><span><b>Ink</b>--ink</span></div>
+        <div><i style="background:var(--mute)"></i><span><b>Mute</b>--mute</span></div>
+        <div><i style="background:var(--line)"></i><span><b>Line</b>--line</span></div>
+        <div><i style="background:var(--rust)"></i><span><b>Rust</b>--rust #b94f32</span></div>
+        <div><i style="background:var(--up)"></i><span><b>Money up</b>--up</span></div>
+        <div><i style="background:var(--down)"></i><span><b>Money down</b>--down</span></div>
+        <div><i style="background:var(--world)"></i><span><b>World</b>--world (per game)</span></div>
+      </div>
+    </div>
+    <div class="pane" data-theme="dark">
+      <p class="lab-theme">Night</p>
+      <div class="sw">
+        <div><i style="background:var(--bg)"></i><span><b>Night</b>--bg #14110d</span></div>
+        <div><i style="background:var(--card)"></i><span><b>Card</b>--card</span></div>
+        <div><i style="background:var(--ink)"></i><span><b>Ink</b>--ink</span></div>
+        <div><i style="background:var(--mute)"></i><span><b>Mute</b>--mute</span></div>
+        <div><i style="background:var(--line)"></i><span><b>Line</b>--line</span></div>
+        <div><i style="background:var(--rust)"></i><span><b>Rust</b>--rust (fill stays)</span></div>
+        <div><i style="background:var(--up)"></i><span><b>Money up</b>--up lifted</span></div>
+        <div><i style="background:var(--down)"></i><span><b>Money down</b>--down lifted</span></div>
+        <div><i style="background:var(--world)"></i><span><b>World</b>--world (per game)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo">
+    <h3>Type <code>Fraunces, Atkinson Hyperlegible, JetBrains Mono</code></h3>
+    <div class="pair">
+      <div class="pane type" data-theme="light">
+        <p class="sample-head" style="font-size:var(--t5)">Night Market</p>
+        <p class="sample-head" style="font-size:var(--t3)">Round 3: the rain comes in</p>
+        <p>Body is Atkinson Hyperlegible at 16px, built for easy reading. A stall on Lantern Row costs more than one by the gate, and it keeps the crowd when it rains.</p>
+        <p class="money" style="font-size:var(--t3)">$1,240 <span class="up">+$120</span> <span class="down">&minus;$80</span></p>
+        <p class="k">Label in mono small caps</p>
+        <p class="mute small">Scale: 13, 16, 18, 22, 28, 36, 48, 64. Spacing: 4, 8, 12, 16, 24, 32, 48.</p>
+      </div>
+      <div class="pane type" data-theme="dark">
+        <p class="sample-head" style="font-size:var(--t5)">Night Market</p>
+        <p class="sample-head" style="font-size:var(--t3)">Round 3: the rain comes in</p>
+        <p>Body is Atkinson Hyperlegible at 16px, built for easy reading. A stall on Lantern Row costs more than one by the gate, and it keeps the crowd when it rains.</p>
+        <p class="money" style="font-size:var(--t3)">$1,240 <span class="up">+$120</span> <span class="down">&minus;$80</span></p>
+        <p class="k">Label in mono small caps</p>
+        <div class="spacing">
+          <div><i style="width:var(--s1);height:var(--s1)"></i>s1</div><div><i style="width:var(--s2);height:var(--s2)"></i>s2</div><div><i style="width:var(--s3);height:var(--s3)"></i>s3</div><div><i style="width:var(--s4);height:var(--s4)"></i>s4</div><div><i style="width:var(--s5);height:var(--s5)"></i>s5</div><div><i style="width:var(--s6);height:var(--s6)"></i>s6</div><div><i style="width:var(--s7);height:var(--s7)"></i>s7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>Components <span class="k">each shown on Paper and Night</span></h2>
+  <p class="lede">Templates below are cloned into both themes, so what you see is one markup rendered twice.</p>
+
+  <div class="demo" data-title="Skeleton header, status strip, action row" data-code=".screen > .top / .status / .actions" data-use="The frame every play screen sits in. Mark and name left, round in the middle, wallet right. Two or three numbers in the strip. One rust action.">
+    <template>
+      <div class="screen" style="min-height:0;border:1px solid var(--line);border-radius:var(--r2);overflow:hidden">
+        <header class="top" style="position:static"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round">Round <b>3</b> of 6</div><div class="wallet"><span class="k">Wallet</span><span class="v">$1,240</span><span class="d up">+$120</span></div></header>
+        <main class="play" style="padding:var(--s3) var(--s4)"><p class="mute small" style="margin:0">play area (the game's picture goes here)</p></main>
+        <div class="status"><div class="stat"><span class="v">$860</span><span class="k">cash</span></div><div class="stat"><span class="v">2</span><span class="k">stalls</span></div><div class="stat"><span class="v">0:45</span><span class="k">left</span></div></div>
+        <div class="actions" style="position:static"><button class="btn">Pass</button><button class="btn act">Buy the stall, $400</button></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Buttons and inputs" data-code=".btn .btn.act .btn.quiet .btn.sel input input.code .switch" data-use="No decoration: no gradients, shadows or icons. 48px minimum height. Rust only on the act button.">
+    <template>
+      <div class="col">
+        <div class="row"><button class="btn act">Buy the stall</button><button class="btn">Pass</button><button class="btn sel">Lantern Row</button><button class="btn quiet">Rules</button><button class="btn" disabled>Sold out</button></div>
+        <div class="row" style="align-items:flex-end"><div class="grow"><label>Join code</label><input class="code" value="PLUM" readonly></div><div class="grow"><label>Your name</label><input value="Priya" readonly></div></div>
+        <div class="row"><label class="switch"><input type="checkbox" checked><i></i>Open after dark</label><label class="switch"><input type="checkbox"><i></i>Take the loan</label></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Card" data-code=".card .card.pick .card.pick.sel .card.quiet .art" data-use="Image or dial first, then the words. A pickable card shows selection with an ink border, not a color.">
+    <template>
+      <div class="stalls">
+        <div class="card pick sel"><div class="art mock">L</div><b>Lantern stall</b><span class="mute small">Lantern Row</span><div class="money">$400</div></div>
+        <div class="card pick"><div class="art mock">G</div><b>Gate stall</b><span class="mute small">By the gate</span><div class="money">$250</div></div>
+        <div class="card quiet"><span class="pill">empty</span><p class="mute small" style="margin:var(--s2) 0 0">No stall here yet.</p></div>
+        <div class="card"><h4>Rumor</h4><p class="small" style="margin:0">Rain tomorrow. Covered stalls keep the crowd.</p></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Dial" data-code=".dial --v  .sm .lg .up .down" data-use="A quantity the player should read at a glance. The 270-degree arc fills in ink; money dials may use up or down.">
+    <template>
+      <div class="dials" style="margin:0">
+        <div class="dial" data-v=".72" data-value="72%" data-label="Foot traffic"><div class="face"></div><div class="read"></div><div class="lab"></div></div>
+        <div class="dial" data-v=".3" data-value="30%" data-label="Chance of rain"><div class="face"></div><div class="read"></div><div class="lab"></div></div>
+        <div class="dial sm up" data-v=".55" data-value="$860" data-label="Cash"><div class="face"></div><div class="read"></div><div class="lab"></div></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Meter" data-code=".meter > i  --v  data-mark/--mark  .meter-row" data-use="A bar for budgets, votes, progress. The mark is a minimum or a target. Green or red only when the bar is money.">
+    <template>
+      <div class="col">
+        <div class="meter-row"><span class="k">Budget</span><div class="meter up" data-v=".62"><i></i></div><span class="money">$620</span></div>
+        <div class="meter-row"><span class="k">Rent due</span><div class="meter down" data-v=".35"><i></i></div><span class="money">$350</span></div>
+        <div class="meter-row"><span class="k">Votes</span><div class="meter thick" data-v=".5" data-mark=".66"><i></i></div><span class="num">3 of 6</span></div>
+        <div class="meter-row"><span class="k">Round</span><div class="meter thin" data-v=".5"><i></i></div><span class="num">3 / 6</span></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Ticker and sparkline" data-code=".ticker .name svg.spark .px .ch" data-use="A row per team, firm or stall: name, the last few rounds as a line, the current number, the change.">
+    <template>
+      <div>
+        <div class="ticker"><div class="name">Lantern Row <small>Priya, Marcus, Tomas, Ana</small></div><svg class="spark" data-values="900,940,880,1020,1120,1240"></svg><div class="px">$1,240</div><div class="ch up">+$120</div></div>
+        <div class="ticker"><div class="name">Gate Six <small>Wen, Jordan, Sam, Lee</small></div><svg class="spark" data-values="900,960,1010,980,920,870"></svg><div class="px">$870</div><div class="ch down">&minus;$50</div></div>
+        <div class="ticker"><div class="name">Fish Corner <small>Kai, Dana, Omar, Bea</small></div><svg class="spark" data-values="900,900,905,900,898,900"></svg><div class="px">$900</div><div class="ch">$0</div></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Timer" data-code=".timer .timer.ring --v .timer.big .low" data-use="Mono digits. Under ten seconds it pulses; it never turns red (red is money).">
+    <template>
+      <div class="row" style="gap:var(--s6)">
+        <div class="timer"><span class="k">Left</span>0:45</div>
+        <div class="timer ring" style="--v:.75"><span>0:45</span></div>
+        <div class="timer low">0:08</div>
+        <div class="timer live" data-seconds="95"><span class="k">Live</span><span>1:35</span></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Chat panel" data-code=".chat > header .msgs .msg .msg.me .msg.sys form" data-use="When chat is part of the game it gets its own panel, not a corner. Set --chat-h to the height the screen can give it.">
+    <template>
+      <div class="chat" style="--chat-h:18rem">
+        <header>Lantern Row <span class="pill">4 here</span></header>
+        <div class="msgs">
+          <div class="msg sys">Round 3 opened. 45 seconds.</div>
+          <div class="msg"><b>Marcus</b>Rain tomorrow. We should cover the gate stall.<time>7:02</time></div>
+          <div class="msg me"><b>You</b>Costs $150. Worth it if traffic holds.<time>7:02</time></div>
+          <div class="msg"><b>Ana</b>Do it. I'll put in $50.<time>7:03</time></div>
+        </div>
+        <form onsubmit="return false"><input placeholder="Say something to the team"><button class="btn" type="submit">Send</button></form>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Deal slip" data-code=".slip .ln .ln.total .sig .stamp  .offered .signed .void" data-use="A receipt for anything two parties agree to. Mono, dashed border, two signature lines. Signed slips get a stamp.">
+    <template>
+      <div class="row" style="align-items:flex-start">
+        <div class="slip signed"><span class="stamp">Signed</span><h4>Deal slip <small>#031</small></h4>
+          <div class="ln"><span>From</span><span>Lantern Row</span></div><div class="ln"><span>To</span><span>Gate Six</span></div><div class="ln"><span>Lanterns, 40</span><span>$6.00 ea</span></div><div class="ln"><span>Delivery</span><span>round 4</span></div><div class="ln total"><span>Total</span><span>$240</span></div>
+          <div class="sig"><div><b>Priya</b>seller</div><div><b>Wen</b>buyer</div></div></div>
+        <div class="slip offered"><h4>Deal slip <small>#032</small></h4>
+          <div class="ln"><span>From</span><span>Fish Corner</span></div><div class="ln"><span>To</span><span>Lantern Row</span></div><div class="ln"><span>Ice, 10 blocks</span><span>$9.00 ea</span></div><div class="ln total"><span>Total</span><span>$90</span></div>
+          <div class="sig"><div><b>Kai</b>seller</div><div>buyer</div></div>
+          <div class="act-row"><button class="btn">Decline</button><button class="btn act">Sign</button></div></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Team-draw reveal" data-code=".draw-title .draw > .seat --i .seat.me .face .draw-pot" data-use="Seats flip in one after another. Your own seat has the ink border. The pot is the sum of the stakes.">
+    <template>
+      <div>
+        <div class="draw-title"><span class="k">You are on</span><h2>Lantern Row</h2></div>
+        <div class="draw">
+          <div class="seat me" style="--i:0"><div class="face">P</div><b>Priya</b><small>you</small><span class="money">$400</span></div>
+          <div class="seat" style="--i:1"><div class="face">M</div><b>Marcus</b><small>staked</small><span class="money">$250</span></div>
+          <div class="seat" style="--i:2"><div class="face">T</div><b>Tomas</b><small>staked</small><span class="money">$600</span></div>
+          <div class="seat" style="--i:3"><div class="face empty">?</div><b class="mute">Open seat</b><small>waiting</small><span class="money mute">$0</span></div>
+        </div>
+        <div class="draw-pot"><span class="k">Team capital</span><br><span class="money">$1,250</span></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Round-result mark" data-code=".result > .ring (.k .n .pct) + p.why   .sm .lg" data-use="The one mark that ends every round in every game: a stamped ring with the round and the money change, and one sentence on why.">
+    <template>
+      <div class="row" style="justify-content:space-around;align-items:flex-start">
+        <div class="result"><div class="ring"><span class="k">Round 3</span><span class="n up">+$120</span><span class="pct">top third</span></div><p class="why">Rain thinned the crowd, but the <b>lantern stall</b> was the only light on the row.</p></div>
+        <div class="result sm"><div class="ring"><span class="k">Round 2</span><span class="n down">&minus;$80</span><span class="pct">bottom half</span></div></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Stake slider" data-code=".stake .readout input[type=range] .scale .meter[data-mark]" data-use="The first decision of every game: how much of the wallet goes in. The mark on the meter is the minimum stake.">
+    <template>
+      <div class="stake">
+        <div class="readout"><span class="k">Your stake</span><span class="money">$400</span></div>
+        <input type="range" min="100" max="1240" step="10" value="400" data-stake>
+        <div class="scale"><span>min <b>$100</b></span><span>wallet <b>$1,240</b></span></div>
+        <div class="meter" data-v=".32" data-mark=".08"><i></i></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Toast" data-code=".toast.show  .up .down" data-use="A short notice that slides up from the bottom. Ink on paper; a green or red edge only when money moved. The gallery shows it in place; in a game it is fixed to the viewport.">
+    <template>
+      <div class="col" style="align-items:center">
+        <div class="toast show" style="position:static;transform:none">Round 4 opens in 10 seconds</div>
+        <div class="toast show up" style="position:static;transform:none">Gate Six paid you <span class="money">$240</span></div>
+        <div class="toast show down" style="position:static;transform:none">Rent due: <span class="money">&minus;$350</span></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-title="Dense table (Debrief only)" data-code="table.dense  td.n  tr.me" data-use="Tufte on the one dense screen: hairlines, right-aligned mono numbers, no fills, a sparkline per row. Never on a play screen.">
+    <template>
+      <div class="table-wrap"><table class="dense">
+        <thead><tr><th>Team</th><th class="n">Stake</th><th class="n">Start</th><th class="n">End</th><th class="n">Change</th><th>Rounds</th><th class="n">Pct</th></tr></thead>
+        <tbody>
+          <tr class="me"><td>Lantern Row</td><td class="n">1,250</td><td class="n">900</td><td class="n">1,240</td><td class="n up">+340</td><td><svg class="spark" data-values="900,940,880,1020,1120,1240"></svg></td><td class="n">83</td></tr>
+          <tr><td>Fish Corner</td><td class="n">980</td><td class="n">900</td><td class="n">900</td><td class="n">0</td><td><svg class="spark" data-values="900,900,905,900,898,900"></svg></td><td class="n">50</td></tr>
+          <tr><td>Gate Six</td><td class="n">1,400</td><td class="n">900</td><td class="n">870</td><td class="n down">&minus;30</td><td><svg class="spark" data-values="900,960,1010,980,920,870"></svg></td><td class="n">33</td></tr>
+          <tr><td>Spice Lane</td><td class="n">700</td><td class="n">900</td><td class="n">610</td><td class="n down">&minus;290</td><td><svg class="spark" data-values="900,850,790,700,640,610"></svg></td><td class="n">17</td></tr>
+        </tbody>
+        <tfoot><tr><td>Class</td><td class="n">4,330</td><td class="n">3,600</td><td class="n">3,620</td><td class="n">+20</td><td></td><td class="n"></td></tr></tfoot>
+      </table></div>
+    </template>
+  </div>
+</section>
+
+<section id="screens">
+  <h2>The five screens <span class="k">Night Market, a made-up game</span></h2>
+  <p class="lede">Join, Draw, Play, Round result, Debrief. Each in a 360px frame on Paper and Night. The play area opens on the picture; the decision waits in the action row.</p>
+
+  <div class="demo" data-screen="join" data-title="1. Join" data-use="Code, name, stake. The title art is the only place the world color shows besides the mark.">
+    <template>
+      <div class="screen narrow">
+        <header class="top"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round">Week <b>9</b></div><div class="wallet"><span class="k">Wallet</span><span class="v">$1,240</span><span class="d"></span></div></header>
+        <main class="play stack">
+          <h1 class="title-art">Night<br>Market<small>MBA 546 &middot; six rounds &middot; teams of four</small></h1>
+          <div><label>Join code</label><input class="code" value="PLUM" readonly></div>
+          <div><label>Your name</label><input value="Priya" readonly></div>
+          <div class="stake card">
+            <div class="readout"><span class="k">Your stake</span><span class="money">$400</span></div>
+            <input type="range" min="100" max="1240" step="10" value="400" data-stake>
+            <div class="scale"><span>min <b>$100</b></span><span>wallet <b>$1,240</b></span></div>
+          </div>
+        </main>
+        <div class="status"><div class="stat"><span class="v">18</span><span class="k">joined</span></div><div class="stat"><span class="v">$6,900</span><span class="k">staked so far</span></div></div>
+        <div class="actions"><button class="btn act">Join with $400</button></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-screen="draw" data-title="2. Draw" data-use="The shuffle lands. Seats flip in; your seat is bordered; the team's capital is the sum of the stakes.">
+    <template>
+      <div class="screen narrow">
+        <header class="top"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round">The <b>draw</b></div><div class="wallet"><span class="k">Wallet</span><span class="v">$840</span><span class="d down">&minus;$400</span></div></header>
+        <main class="play">
+          <div class="draw-title"><span class="k">You are on</span><h2>Lantern Row</h2></div>
+          <div class="draw">
+            <div class="seat me" style="--i:0"><div class="face">P</div><b>Priya</b><small>you</small><span class="money">$400</span></div>
+            <div class="seat" style="--i:1"><div class="face">M</div><b>Marcus</b><small>staked</small><span class="money">$250</span></div>
+            <div class="seat" style="--i:2"><div class="face">T</div><b>Tomas</b><small>staked</small><span class="money">$600</span></div>
+            <div class="seat" style="--i:3"><div class="face">A</div><b>Ana</b><small>staked</small><span class="money">$300</span></div>
+          </div>
+          <div class="draw-pot"><span class="k">Team capital</span><br><span class="money">$1,550</span></div>
+          <p class="center mute small" style="margin-top:var(--s4)">Your share: <b class="num">26%</b> of what the team returns.</p>
+        </main>
+        <div class="status"><div class="stat"><span class="v">5</span><span class="k">teams</span></div><div class="stat"><span class="v">$6,900</span><span class="k">in play</span></div><div class="stat"><span class="v">0:30</span><span class="k">to start</span></div></div>
+        <div class="actions"><button class="btn">Team chat</button><button class="btn act">Ready</button></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-screen="play" data-title="3. Play" data-use="Picture first: the two stalls on offer and the two dials that decide them. Then the three numbers. Then the one action. Chat sits under the picture.">
+    <template>
+      <div class="screen">
+        <header class="top"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round">Round <b>3</b> of 6</div><div class="wallet"><span class="k">Wallet</span><span class="v">$840</span><span class="d"></span></div></header>
+        <main class="play split">
+          <div>
+            <div class="stalls">
+              <div class="card pick sel"><div class="art mock">L</div><b>Lantern stall</b><span class="mute small">Lantern Row, covered</span><div class="money">$400</div></div>
+              <div class="card pick"><div class="art mock">G</div><b>Gate stall</b><span class="mute small">By the gate, open</span><div class="money">$250</div></div>
+            </div>
+            <div class="dials">
+              <div class="dial" data-v=".72" data-value="72%" data-label="Foot traffic"><div class="face"></div><div class="read"></div><div class="lab"></div></div>
+              <div class="dial" data-v=".3" data-value="30%" data-label="Rain tomorrow"><div class="face"></div><div class="read"></div><div class="lab"></div></div>
+            </div>
+          </div>
+          <div class="chat" style="--chat-h:15rem">
+            <header>Lantern Row <span class="pill">4 here</span></header>
+            <div class="msgs">
+              <div class="msg"><b>Marcus</b>Rain tomorrow. Covered stall.<time>7:02</time></div>
+              <div class="msg me"><b>You</b>$400 is a lot of our cash.<time>7:02</time></div>
+              <div class="msg"><b>Ana</b>Buy it. Gate stalls flood.<time>7:03</time></div>
+            </div>
+            <form onsubmit="return false"><input placeholder="Say something to the team"><button class="btn" type="submit">Send</button></form>
+          </div>
+        </main>
+        <div class="status"><div class="stat"><span class="v">$860</span><span class="k">team cash</span></div><div class="stat"><span class="v">2</span><span class="k">stalls</span></div><div class="stat"><span class="v timer" style="font-size:var(--t2)">0:45</span><span class="k">left</span></div></div>
+        <div class="actions"><button class="btn">Pass</button><button class="btn act">Buy the lantern stall</button></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-screen="result" data-title="4. Round result" data-use="The recurring mark. Round, money change, standing, one sentence of why. Nothing else competes with it.">
+    <template>
+      <div class="screen narrow">
+        <header class="top"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round">Round <b>3</b> of 6</div><div class="wallet"><span class="k">Wallet</span><span class="v">$960</span><span class="d up">+$120</span></div></header>
+        <main class="play" style="display:grid;align-content:center">
+          <div class="result lg"><div class="ring"><span class="k">Round 3</span><span class="n up">+$340</span><span class="pct">team, top third</span></div><p class="why">Rain thinned the crowd, but the <b>lantern stall</b> was the only light on the row.</p></div>
+          <div class="wallet-chart" style="margin-top:var(--s4)">
+            <div class="meter-row"><span class="k">Your share</span><div class="meter up" data-v=".26"><i></i></div><span class="money up">+$120</span></div>
+            <div class="meter-row"><span class="k">Rent</span><div class="meter down" data-v=".2"><i></i></div><span class="money down">&minus;$90</span></div>
+          </div>
+        </main>
+        <div class="status"><div class="stat"><span class="v">2nd</span><span class="k">of 5 teams</span></div><div class="stat"><span class="v">$1,580</span><span class="k">team cash</span></div><div class="stat"><span class="v">3</span><span class="k">rounds left</span></div></div>
+        <div class="actions"><button class="btn">Team chat</button><button class="btn act">Next round</button></div>
+      </div>
+    </template>
+  </div>
+
+  <div class="demo" data-screen="debrief" data-title="5. Debrief" data-use="The one dense screen. The season board at the top, the dense table under it, each team's path as a line.">
+    <template>
+      <div class="screen">
+        <header class="top"><a class="mark" href="#"><i>N</i><b>Night Market</b></a><div class="round"><b>Debrief</b></div><div class="wallet"><span class="k">Wallet</span><span class="v">$1,310</span><span class="d up">+$70</span></div></header>
+        <main class="play stack">
+          <div>
+            <h2 style="margin:0 0 var(--s1)">Where the money went</h2>
+            <p class="mute small">Six rounds, five teams, $6,900 staked. Covered stalls beat open ones once the rain came in round 3.</p>
+          </div>
+          <div class="card">
+            <div class="ticker"><div class="name">Lantern Row</div><svg class="spark" data-values="1550,1620,1480,1890,2040,2180"></svg><div class="px">$2,180</div><div class="ch up">+$630</div></div>
+            <div class="ticker"><div class="name">Fish Corner</div><svg class="spark" data-values="980,1000,1010,990,980,990"></svg><div class="px">$990</div><div class="ch up">+$10</div></div>
+            <div class="ticker"><div class="name">Gate Six</div><svg class="spark" data-values="1400,1480,1510,1200,1090,1010"></svg><div class="px">$1,010</div><div class="ch down">&minus;$390</div></div>
+            <div class="ticker"><div class="name">Spice Lane</div><svg class="spark" data-values="700,690,640,560,520,500"></svg><div class="px">$500</div><div class="ch down">&minus;$200</div></div>
+          </div>
+          <div class="table-wrap"><table class="dense">
+            <thead><tr><th>Team</th><th class="n">Stake</th><th class="n">End</th><th class="n">Change</th><th class="n">Pct</th><th class="n">Payout / $100</th></tr></thead>
+            <tbody>
+              <tr class="me"><td>Lantern Row</td><td class="n">1,550</td><td class="n">2,180</td><td class="n up">+630</td><td class="n">90</td><td class="n up">+41</td></tr>
+              <tr><td>Fish Corner</td><td class="n">980</td><td class="n">990</td><td class="n">+10</td><td class="n">70</td><td class="n">+1</td></tr>
+              <tr><td>Gate Six</td><td class="n">1,400</td><td class="n">1,010</td><td class="n down">&minus;390</td><td class="n">30</td><td class="n down">&minus;28</td></tr>
+              <tr><td>Spice Lane</td><td class="n">700</td><td class="n">500</td><td class="n down">&minus;200</td><td class="n">10</td><td class="n down">&minus;29</td></tr>
+            </tbody>
+            <tfoot><tr><td>Class</td><td class="n">6,900</td><td class="n">6,950</td><td class="n">+50</td><td class="n"></td><td class="n"></td></tr></tfoot>
+          </table></div>
+          <div class="card">
+            <h4>Your wallet this season</h4>
+            <div class="wallet-chart">
+              <div class="seasonbar"><span class="k">Wk 3</span><div class="meter" data-v=".72"><i></i></div><span class="money">$1,000</span></div>
+              <div class="seasonbar"><span class="k">Wk 5</span><div class="meter down" data-v=".6"><i></i></div><span class="money down">$840</span></div>
+              <div class="seasonbar"><span class="k">Wk 7</span><div class="meter up" data-v=".9"><i></i></div><span class="money up">$1,240</span></div>
+              <div class="seasonbar"><span class="k">Wk 9</span><div class="meter up" data-v=".95"><i></i></div><span class="money up">$1,310</span></div>
+            </div>
+          </div>
+        </main>
+        <div class="status"><div class="stat"><span class="v">1st</span><span class="k">team</span></div><div class="stat"><span class="v">90</span><span class="k">percentile</span></div><div class="stat"><span class="v">+$70</span><span class="k">your wallet</span></div></div>
+        <div class="actions"><button class="btn">Back to the Toolbox</button></div>
+      </div>
+    </template>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var q = {}; location.search.replace(/^\?/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) q[decodeURIComponent(p[0])] = decodeURIComponent(p[1] || ''); });
+
+  /* page theme: ?theme=dark|light|auto, else remembered, else device */
+  if (q.theme) House.theme(q.theme); else House.restoreTheme();
+  function markSeg() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'auto';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.classList.toggle('sel', b.getAttribute('data-theme-set') === cur); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-set]'), function (b) { b.addEventListener('click', function () { House.theme(b.getAttribute('data-theme-set')); markSeg(); }); });
+  markSeg();
+
+  /* wire a cloned fragment: dials, meters, sparks, stake sliders, live timers */
+  function wire(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll('.dial[data-v]'), function (d) { House.dial(d, parseFloat(d.getAttribute('data-v')), { value: d.getAttribute('data-value'), label: d.getAttribute('data-label') }); });
+    Array.prototype.forEach.call(scope.querySelectorAll('.meter[data-v]'), function (m) { House.meter(m, parseFloat(m.getAttribute('data-v')), m.hasAttribute('data-mark') ? parseFloat(m.getAttribute('data-mark')) : undefined); });
+    Array.prototype.forEach.call(scope.querySelectorAll('svg.spark[data-values]'), function (s) { House.spark(s, s.getAttribute('data-values').split(',').map(Number), { tone: !s.closest('td') }); });
+    Array.prototype.forEach.call(scope.querySelectorAll('.timer.live'), function (t) { House.timer(t.querySelector('span:last-child'), parseInt(t.getAttribute('data-seconds'), 10) || 60, { low: 10 }); });
+    Array.prototype.forEach.call(scope.querySelectorAll('.stake'), function (st) {
+      var r = st.querySelector('input[type=range]'), out = st.querySelector('.readout .money'), m = st.querySelector('.meter'), btn = st.closest('.screen') && st.closest('.screen').querySelector('.actions .btn.act');
+      if (!r) return;
+      r.addEventListener('input', function () {
+        var v = Number(r.value), max = Number(r.max), min = Number(r.min);
+        if (out) out.textContent = House.money(v);
+        if (m) House.meter(m, v / max, min / max);
+        if (btn) btn.textContent = 'Join with ' + House.money(v);
+      });
+    });
+    Array.prototype.forEach.call(scope.querySelectorAll('.card.pick'), function (c) { c.addEventListener('click', function () { var sib = c.parentNode.querySelectorAll('.card.pick'); Array.prototype.forEach.call(sib, function (x) { x.classList.remove('sel'); }); c.classList.add('sel'); }); });
+  }
+
+  /* solo view for screenshots: ?screen=play */
+  if (q.screen) {
+    var src = document.querySelector('.demo[data-screen="' + q.screen + '"] template');
+    if (src) {
+      document.body.classList.add('solo');
+      var frag = document.importNode(src.content, true);
+      document.body.appendChild(frag);
+      wire(document.body);
+      if (q.projector) document.documentElement.classList.add('projector');
+      return;
+    }
+  }
+
+  /* gallery: clone each template into a Paper pane and a Night pane */
+  Array.prototype.forEach.call(document.querySelectorAll('.demo[data-title]'), function (demo) {
+    var tpl = demo.querySelector('template'); if (!tpl) return;
+    var h = document.createElement('h3'); h.innerHTML = demo.getAttribute('data-title') + (demo.getAttribute('data-code') ? ' <code>' + demo.getAttribute('data-code') + '</code>' : '');
+    var use = document.createElement('p'); use.className = 'use'; use.textContent = demo.getAttribute('data-use') || '';
+    var pair = document.createElement('div'); pair.className = demo.hasAttribute('data-screen') ? 'phones' : 'pair';
+    ['light', 'dark'].forEach(function (theme) {
+      var pane = document.createElement('div'); pane.className = demo.hasAttribute('data-screen') ? 'phone' : 'pane'; pane.setAttribute('data-theme', theme);
+      if (!demo.hasAttribute('data-screen')) { var lab = document.createElement('p'); lab.className = 'lab-theme'; lab.textContent = theme === 'light' ? 'Paper' : 'Night'; pane.appendChild(lab); }
+      pane.appendChild(document.importNode(tpl.content, true));
+      pair.appendChild(pane);
+    });
+    demo.appendChild(h); demo.appendChild(use); demo.appendChild(pair);
+    wire(pair);
+  });
+})();
+</script>
+</body>
+</html>

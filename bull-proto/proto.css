@@ -1,0 +1,266 @@
+/* Bull Market prototype: what the house kit does not cover. Loads after house.css. */
+:root { --world: #6f8352; }
+
+/* icons: one color, size of the text they sit in */
+.ic { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -.2em; fill: currentColor; flex: none; }
+.ic.ghost { color: var(--line2); }
+.ic.lg { width: 1.6em; height: 1.6em; }
+.ic.xl { width: 2.4em; height: 2.4em; }
+
+/* the top row: mark, year, role chip */
+.screen > .top .role { display: inline-flex; align-items: center; gap: .35rem; font: 600 var(--t-1)/1 var(--font-body); padding: .45rem .6rem; border: 1px solid var(--line2); border-radius: 999px; color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.screen > .top .role .ic { width: 1rem; height: 1rem; }
+
+/* journey path: Call, Prepare, Trial, Reward, Return. Every stage keeps its word. */
+.path { display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; padding: var(--s1) var(--gutter) 0; position: relative; background: var(--bg); }
+.path::before { content: ""; position: absolute; left: calc(var(--gutter) + 10%); right: calc(var(--gutter) + 10%); top: calc(var(--s1) + 1rem); height: 2px; background: var(--line); }
+.path .st { display: grid; justify-items: center; gap: 3px; position: relative; color: var(--line2); font: 600 .5625rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.path .st i { width: 2rem; height: 2rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); display: grid; place-items: center; }
+.path .st .ic { width: 1rem; height: 1rem; }
+.path .st.done { color: var(--mute); } .path .st.done i { border-color: var(--mute); background: var(--mute); color: var(--bg); }
+.path .st.now { color: var(--ink); } .path .st.now i { border-color: var(--ink); background: var(--ink); color: var(--bg); transform: scale(1.12); }
+
+/* the prototype adds rows (switcher) the kit's 4-row grid did not plan for: stack as a column
+   and let the play area take the slack, so the sticky header and action row still work */
+.screen { display: flex; flex-direction: column; }
+.screen > .play { flex: 1 0 auto; }
+/* the play area on a phone is tight */
+.screen > .play { padding-top: var(--s3); padding-bottom: var(--s3); display: flex; flex-direction: column; gap: var(--s3); }
+.screen > .play > h2 { font-size: var(--t2); margin: 0; display: flex; align-items: center; gap: var(--s2); }
+.screen > .play > h2 small { font: 400 var(--t-1)/1.3 var(--font-body); color: var(--mute); margin-left: auto; text-align: right; }
+.lead { color: var(--mute); margin: 0; font-size: var(--t-1); }
+
+/* team strip: shared on every phone. Icon + number with its word under it. */
+.screen > .status.strip { gap: var(--s1); padding: var(--s2) var(--s3); justify-content: space-between; }
+.strip .stat { gap: 1px; flex: 1 1 0; }
+.strip .stat .v { font-size: var(--t0); display: inline-flex; align-items: baseline; gap: .25rem; white-space: nowrap; }
+.strip .stat .v .ic { width: 1rem; height: 1rem; color: var(--mute); align-self: center; }
+.strip .stat .v small { font-size: .6875rem; color: var(--mute); font-weight: 400; }
+.strip .stat .k { font-size: .5625rem; }
+.strip .stat .d { font-family: var(--font-mono); font-size: .625rem; font-weight: 600; margin-left: .2rem; }
+
+/* info dot: tap to explain */
+.info { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1px solid var(--line2); color: var(--mute); background: transparent; padding: 0; margin-left: .25rem; vertical-align: -.2em; cursor: pointer; font: 700 .7rem/1 var(--font-mono); min-height: 0; }
+.info::before { content: "i"; }
+.sheet .card h4 { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.sheet .card p { margin: 0 0 var(--s3); }
+.sheet .card .btn { width: 100%; }
+
+/* the real western map as a selector */
+.map { background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; }
+.map svg { width: 100%; height: auto; display: block; }
+.map .st { fill: var(--card); stroke: var(--line2); stroke-width: 1; }
+.map .co { fill: var(--card2); stroke: var(--line2); stroke-width: .8; cursor: pointer; }
+.map .co:hover { stroke: var(--ink); }
+.map .co.sel { fill: color-mix(in srgb, var(--world) 55%, var(--card)); stroke: var(--ink); stroke-width: 1.4; }
+.map .dot { cursor: pointer; }
+.map .dot .c { fill: var(--ink); }
+.map .dot .n { fill: var(--bg); font: 600 9px var(--font-mono); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.map .dot .ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.map .dot .lbl { font: 700 12px var(--font-body); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+
+/* ranch cards: a horizontal row, one county at a time */
+.ranches { display: flex; gap: var(--s2); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter); -webkit-overflow-scrolling: touch; }
+.ranches .card { flex: 0 0 84%; scroll-snap-align: start; display: grid; gap: var(--s2); padding: var(--s3); }
+.ranches .card h4 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; }
+.ranches .card h4 small { font: 600 var(--t0)/1 var(--font-mono); color: var(--ink); }
+.ranches .card .pill { justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.glyphs { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; line-height: 1; }
+.glyphs .ic { width: 1.05rem; height: 1.05rem; }
+.glyphs .k { margin-left: var(--s2); text-transform: none; letter-spacing: 0; font-family: var(--font-body); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s1) var(--s3); font-size: var(--t-1); }
+.facts b { font-family: var(--font-mono); font-weight: 600; }
+.facts .k { display: block; }
+
+/* scorecard: seal, name, and one labelled chip per KPI */
+.objective { display: grid; grid-template-columns: auto 1fr; gap: var(--s2) var(--s3); align-items: center; }
+.objective .seal { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center; }
+.objective h3 { margin: 0; font-size: var(--t1); }
+.objective .kpis { grid-column: 1 / -1; display: flex; gap: var(--s2); flex-wrap: wrap; }
+.objective .kpis span { display: inline-flex; align-items: center; gap: .3rem; font: 600 var(--t-1)/1 var(--font-body); padding: .35rem .5rem; border: 1px solid var(--line2); border-radius: 999px; }
+.objective .kpis span b { font-family: var(--font-mono); }
+.objective.compact { padding: var(--s3); }
+.objective.compact .kpis { gap: var(--s1); }
+.objective.compact .kpis span { padding: .25rem .4rem; font-size: .625rem; gap: .2rem; }
+.objective.compact .seal { width: 2.25rem; height: 2.25rem; }
+.rolelist { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s2); }
+.rolelist span { display: inline-flex; align-items: center; gap: .3rem; font-weight: 600; }
+
+/* world row: drought, feeder, shock as dials */
+.world { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
+.world .w { display: grid; justify-items: center; gap: 2px; text-align: center; padding: var(--s2) 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); }
+.world .w .ic { width: 1.4rem; height: 1.4rem; }
+.world .w b { font-family: var(--font-mono); font-size: var(--t1); line-height: 1; }
+.world .w .k { font-size: .625rem; }
+
+/* segmented control: 3 options with icons; chips for picks */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; border: 1px solid var(--line2); border-radius: var(--r1); overflow: hidden; background: var(--card); }
+.seg button { font: 600 var(--t-1)/1.1 var(--font-body); min-height: var(--touch); padding: var(--s1) var(--s2); border: 0; background: transparent; color: var(--mute); cursor: pointer; display: grid; justify-items: center; gap: 2px; border-right: 1px solid var(--line2); }
+.seg button:last-child { border-right: 0; }
+.seg button .ic { width: 1.2rem; height: 1.2rem; }
+.seg button small { font: 400 .6875rem/1 var(--font-mono); }
+.seg button.sel { background: var(--ink); color: var(--bg); }
+.chips { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.chips button { font: 600 var(--t-1)/1 var(--font-body); min-height: 2.5rem; padding: 0 var(--s3); border: 1px solid var(--line2); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; }
+.chips button.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.field { display: grid; gap: var(--s1); }
+.field > .k { display: flex; align-items: center; gap: .3rem; }
+.by { margin-left: auto; text-transform: none; letter-spacing: 0; font-family: var(--font-body); color: var(--mute); font-size: var(--t-1); }
+
+/* the shared plan: one line per section, who set it, and the lock row */
+.plan { display: grid; gap: 0; padding: 0; overflow: hidden; }
+.plan .hd { display: flex; justify-content: space-between; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); }
+.plan .ln { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s2); align-items: center; padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-1); line-height: 1.3; }
+.plan .ln .ic { width: 1.2rem; height: 1.2rem; color: var(--mute); }
+.plan .ln.me { background: var(--card2); }
+.plan .ln small { display: block; font: .6875rem/1.2 var(--font-mono); color: var(--mute); margin-top: 1px; }
+.plan .ln b { font-weight: 600; }
+.locks { display: flex; gap: var(--s3); padding: var(--s2) var(--s3); flex-wrap: wrap; }
+.locks .lk { display: inline-flex; align-items: center; gap: .3rem; font: 600 .6875rem/1 var(--font-mono); color: var(--mute); }
+.locks .lk i { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px dashed var(--line2); display: grid; place-items: center; font: 700 .75rem/1 var(--font-head); font-style: normal; color: var(--mute); }
+.locks .lk.on { color: var(--ink); } .locks .lk.on i { border: 2px solid var(--ink); background: var(--ink); color: var(--bg); }
+.locks .lk.me i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--line2); }
+
+/* stake slider readout tweak */
+.stake .readout .money.mute { color: var(--mute); font-size: var(--t1); }
+
+/* the auction phone: bet-only */
+.play.bet { align-items: center; text-align: center; justify-content: center; gap: var(--s3); }
+.bet .price { display: grid; justify-items: center; gap: 2px; }
+.bet .price .high { font-family: var(--font-mono); font-size: var(--t6); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.bet .price .who { font-family: var(--font-head); font-size: var(--t2); }
+.bet .timer.ring.big { --size: 6.5rem; font-size: var(--t3); }
+.bet .state { width: 100%; font: 700 var(--t1)/1.2 var(--font-body); padding: var(--s3); border-radius: var(--r1); border: 1px solid var(--line2); color: var(--mute); }
+.bet .state.win { border-color: var(--ink); color: var(--ink); background: var(--card2); }
+.bet .state.out { border-color: var(--ink); color: var(--bg); background: var(--ink); animation: shake .35s; }
+.bet .state.sold { border-style: dashed; }
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.bet .funds { width: 100%; display: grid; gap: var(--s1); justify-items: center; }
+.bet .funds .money { font-size: var(--t3); }
+.bet .funds .meter { width: 100%; }
+.incs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); width: 100%; }
+.incs button { font: 600 var(--t0)/1 var(--font-mono); min-height: 2.75rem; border: 1px solid var(--line2); border-radius: var(--r1); background: var(--card); color: var(--ink); cursor: pointer; }
+.incs button.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* the lot card (projector, and the lineup) */
+.lot { display: grid; grid-template-columns: 1fr auto; gap: var(--s1) var(--s3); align-items: start; padding: var(--s3); }
+.lot .num { font-family: var(--font-mono); font-size: var(--t-1); color: var(--mute); letter-spacing: .08em; text-transform: uppercase; }
+.lot h3 { margin: 0; font-size: var(--t2); line-height: 1.05; grid-column: 1; }
+.lot .sire { font-size: var(--t-1); color: var(--mute); grid-column: 1; }
+.lot .beef { grid-column: 2; grid-row: 1 / 4; text-align: center; display: grid; justify-items: center; }
+.lot .beef b { font-family: var(--font-mono); font-size: var(--t4); font-weight: 600; line-height: 1; }
+.lot .beef .k { font-size: .625rem; }
+.lot .traits { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); margin-top: var(--s1); }
+.lot .tr { display: grid; gap: 3px; font: 600 .6875rem/1 var(--font-mono); color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
+.lot .tr .meter { height: .4rem; }
+.lot .tr b { color: var(--ink); }
+.lot .meta { grid-column: 1 / -1; display: flex; gap: var(--s3); font-size: var(--t-1); color: var(--mute); flex-wrap: wrap; }
+.lot .meta b { color: var(--ink); font-family: var(--font-mono); }
+.feed { display: grid; gap: 2px; font: var(--t-1)/1.3 var(--font-mono); max-height: 6.5rem; overflow: hidden; }
+.feed div { display: flex; justify-content: space-between; gap: var(--s2); padding: 1px 0; color: var(--mute); }
+.feed div b { color: var(--ink); font-weight: 600; }
+.lineup { display: flex; gap: var(--s1); flex-wrap: wrap; }
+.lineup span { flex: none; font: 600 .6875rem/1 var(--font-mono); padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); display: inline-flex; gap: .3rem; align-items: center; }
+.lineup span.now { border-color: var(--ink); color: var(--ink); }
+.lineup span.gone { opacity: .4; text-decoration: line-through; }
+
+/* reward: the ring plus four labelled deltas */
+.deltas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+.deltas .d { display: grid; justify-items: center; gap: 2px; text-align: center; padding: var(--s2) 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); }
+.deltas .d .ic { width: 1.3rem; height: 1.3rem; color: var(--mute); }
+.deltas .d b { font-family: var(--font-mono); font-size: var(--t1); line-height: 1; }
+.deltas .d .k { font-size: .5625rem; }
+.deltas .d .ch { font: 600 .6875rem/1 var(--font-mono); color: var(--mute); }
+
+/* return: standings as a short ranked list, no table */
+.rank { display: grid; gap: 2px; }
+.rank .r { display: grid; grid-template-columns: 1.4rem 1fr auto auto; gap: var(--s2); align-items: center; padding: var(--s2) var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r1); font-size: var(--t-1); }
+.rank .r.hd { background: transparent; border: 0; padding-top: 0; padding-bottom: 0; }
+.rank .r.hd .sym { font-size: .625rem; text-transform: uppercase; letter-spacing: .06em; }
+.rank .r.me { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.rank .r .pos { font: 600 var(--t0)/1 var(--font-mono); color: var(--mute); }
+.rank .r .nm { font-weight: 700; }
+.rank .r .eq { font-family: var(--font-mono); font-weight: 600; }
+.rank .r .sym { display: inline-flex; gap: var(--s2); color: var(--mute); font: var(--t-1)/1 var(--font-mono); }
+.next { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; }
+.next .ic { width: 1.6rem; height: 1.6rem; }
+
+/* lobby: seats with a role each */
+.draw .seat .face.r { background: var(--card2); color: var(--ink); border: 2px solid var(--ink); }
+.draw .seat .face.r .ic { width: 1.4rem; height: 1.4rem; }
+
+/* the prototype's own switch (team size, phone), not a game control */
+.switcher { display: flex; gap: var(--s2); justify-content: flex-end; padding: var(--s1) var(--gutter) 0; flex-wrap: wrap; }
+.switcher span { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+.switcher a { font: 600 .625rem/1 var(--font-mono); padding: .3rem .4rem; border: 1px solid var(--line2); border-radius: 999px; background: var(--bg); color: var(--mute); text-decoration: none; }
+.switcher a.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+@container (max-width: 26rem) { .screen > .top { grid-template-columns: auto 1fr auto; } }
+
+
+/* ---- round 3 (11/05 evening): photos, outcome culls, deals, chips ---- */
+/* the Scout's lot list: thumbnail, name, $Beef, study and vet toggles */
+.lots { display: grid; gap: var(--s1); }
+.lotrow { display: grid; grid-template-columns: 3.25rem 1fr auto auto; gap: var(--s2); align-items: center; padding: var(--s1) var(--s2) var(--s1) var(--s1); background: var(--card); border: 1px solid var(--line); border-radius: var(--r1); }
+.lotrow.on { border-color: var(--ink); }
+.lotrow img { width: 3.25rem; height: 2.4rem; object-fit: cover; border-radius: var(--r1); background: var(--card2); }
+.lotrow .t { min-width: 0; display: grid; line-height: 1.2; }
+.lotrow .t b { font-size: var(--t-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lotrow .t span { font: .6875rem/1.3 var(--font-mono); color: var(--mute); }
+.lotrow .tg { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line2); border-radius: 50%; background: transparent; color: var(--mute); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.lotrow .tg .ic { width: 1.1rem; height: 1.1rem; }
+.lotrow .tg.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.lotrow .tg:disabled { opacity: .35; cursor: not-allowed; }
+.thumb { width: 2.2rem; height: 1.6rem; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-right: .35rem; display: inline-block; background: var(--card2); }
+/* cull options: one row each, the outcome as the word, an info dot beside it */
+.optrows { display: grid; gap: var(--s1); }
+.optrow { display: grid; grid-template-columns: 1fr auto; gap: var(--s2); align-items: center; }
+.optrow button { font: 600 var(--t-1)/1 var(--font-body); min-height: 2.6rem; padding: 0 var(--s3); border: 1px solid var(--line2); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: .4rem; justify-content: flex-start; }
+.optrow button.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+/* deals: inbox and offers out */
+.deals { display: grid; gap: var(--s1); }
+.deal { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s2); align-items: center; padding: var(--s2) var(--s3); background: var(--card); border: 1px solid var(--line); border-radius: var(--r1); font-size: var(--t-1); }
+.deal.off { opacity: .5; }
+.deal .who { font-weight: 700; display: inline-flex; align-items: center; gap: .3rem; }
+.deal .what { grid-column: 1; display: block; line-height: 1.25; }
+.deal .what small { font: .6875rem/1.3 var(--font-mono); color: var(--mute); }
+.deal .yn { grid-column: 2; grid-row: 1 / 3; display: flex; gap: var(--s1); }
+.deal .yn button { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--line2); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.deal .pill { grid-column: 2; grid-row: 1 / 3; }
+.dealform { display: grid; gap: var(--s2); padding: var(--s3); }
+.dealform .chips button { min-height: 2.2rem; font-size: .75rem; }
+.seg.four button { font-size: .6875rem; padding: var(--s1) 2px; }
+/* the sale: GO / HOLD / STOP for the paddle, the paddle's view of them, standings, whisper */
+.chipbtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); width: 100%; }
+.chipbtns button { font: 700 var(--t0)/1 var(--font-body); min-height: var(--touch); border: 1px solid var(--line2); border-radius: var(--r1); background: var(--card); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .35rem; }
+.chipbtns button.sel { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.dots { display: flex; gap: var(--s3); justify-content: center; align-items: center; flex-wrap: wrap; }
+.dots .dot { display: inline-flex; align-items: center; gap: .3rem; font: 700 .6875rem/1 var(--font-mono); color: var(--mute); }
+.dots .dot i { width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px dashed var(--line2); display: grid; place-items: center; font: 700 .8rem/1 var(--font-head); font-style: normal; }
+.dots .dot.go i, .dots .dot.hold i, .dots .dot.stop i { border-style: solid; border-color: var(--ink); color: var(--ink); }
+.dots .dot.go i { background: var(--ink); color: var(--bg); }
+.dots .dot.stop i { background: var(--card2); text-decoration: line-through; }
+.dots .dot.go, .dots .dot.hold, .dots .dot.stop { color: var(--ink); }
+.standings { width: 100%; text-align: left; padding: var(--s2) var(--s3); display: grid; gap: 2px; }
+.standings .row { display: grid; grid-template-columns: 1fr auto auto; gap: var(--s3); font: var(--t-1)/1.5 var(--font-mono); color: var(--mute); }
+.standings .row b { color: var(--ink); font-family: var(--font-body); }
+.standings .row.hot b { text-decoration: underline; text-decoration-color: var(--line2); }
+.whisper { display: flex; gap: var(--s2); width: 100%; margin: 0; }
+.whisper input { flex: 1; }
+.whisper .btn { flex: none; }
+/* projector: the photo leads */
+.lot img.art { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin: 0 0 var(--s2); }
+
+/* 11/23: GO / HOLD / STOP earn colour (Steven). Word stays on every chip. */
+:root { --hold: #b8861e; }
+.chipbtns button.go { color: var(--up); border-color: var(--up); }
+.chipbtns button.hold { color: var(--hold); border-color: var(--hold); }
+.chipbtns button.stop { color: var(--down); border-color: var(--down); }
+.chipbtns button.go.sel { background: var(--up); color: #fff; }
+.chipbtns button.hold.sel { background: var(--hold); color: #fff; }
+.chipbtns button.stop.sel { background: var(--down); color: #fff; }
+.dots .dot.go i { background: var(--up); border-color: var(--up); color: #fff; }
+.dots .dot.hold i { background: var(--hold); border-color: var(--hold); color: #fff; }
+.dots .dot.stop i { background: var(--down); border-color: var(--down); color: #fff; text-decoration: none; }
+.dots .dot.go { color: var(--up); } .dots .dot.hold { color: var(--hold); } .dots .dot.stop { color: var(--down); }
+.btn.over { background: var(--down); border-color: var(--down); }
