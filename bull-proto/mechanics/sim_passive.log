@@ -1,0 +1,40 @@
+live_auction_sim  seed=1  n=1500  engine=C:\Users\User\Desktop\Classes\MBA\game\model-sim.js  catalog=465 bulls
+
+[passive] family_survival active (all AI policy, live pkg): seat share 17.8%  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS  G5  43.2%/-0.00
+  shares: cost_lea 11.7, elite_ge 13.2, rapid_ex 14.2, conserva 16.5, family_s 17.8, seedstoc 14.8, naive_ro 11.7, passive 0.1
+
+[passive] family_survival default board, bids anchor x1 cap 20%: seat share 6.1%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  43.2%/0.05
+  shares: cost_lea 14.4, elite_ge 14.5, rapid_ex 17.3, conserva 16.5, family_s 6.1, seedstoc 20.2, naive_ro 10.9, passive 0.0
+
+[passive] family_survival hold (never bids): seat share 4.2%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  42.7%/0.08
+  shares: cost_lea 16.1, elite_ge 13.7, rapid_ex 17.9, conserva 15.4, family_s 4.2, seedstoc 19.4, naive_ro 13.3, passive 0.0
+live_auction_sim  seed=1  n=1500  engine=C:\Users\User\Desktop\Classes\MBA\game\model-sim.js  catalog=465 bulls
+
+[passive] family_survival active (all AI policy, live pkg): seat share 17.8%  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS  G5  49.8%/0.00
+  shares: cost_lea 12.2, elite_ge 12.1, rapid_ex 13.7, conserva 16.8, family_s 17.8, seedstoc 16.5, naive_ro 11.0, passive 0.0
+
+[passive] family_survival default board, bids anchor x1 cap 20%: seat share 4.9%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  48.8%/0.08
+  shares: cost_lea 16.6, elite_ge 13.9, rapid_ex 18.5, conserva 14.3, family_s 4.9, seedstoc 18.1, naive_ro 13.7, passive 0.0
+
+[passive] family_survival hold (never bids): seat share 3.4%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  49.4%/0.08
+  shares: cost_lea 15.7, elite_ge 16.4, rapid_ex 17.3, conserva 15.0, family_s 3.4, seedstoc 18.4, naive_ro 13.8, passive 0.0
+live_auction_sim  seed=2  n=1500  engine=C:\Users\User\Desktop\Classes\MBA\game\model-sim.js  catalog=465 bulls
+
+[passive] family_survival active (all AI policy, live pkg): seat share 17.5%  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS  G5  50.4%/0.02
+  shares: cost_lea 13.5, elite_ge 11.5, rapid_ex 12.5, conserva 17.7, family_s 17.5, seedstoc 16.7, naive_ro 10.7, passive 0.0
+
+[passive] family_survival default board, bids anchor x1 cap 20%: seat share 4.7%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  50.2%/0.08
+  shares: cost_lea 16.1, elite_ge 15.8, rapid_ex 16.4, conserva 15.1, family_s 4.7, seedstoc 19.8, naive_ro 12.1, passive 0.0
+
+[passive] family_survival hold (never bids): seat share 2.9%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  49.2%/0.09
+  shares: cost_lea 15.4, elite_ge 14.5, rapid_ex 16.7, conserva 14.9, family_s 2.9, seedstoc 22.6, naive_ro 13.0, passive 0.0
+live_auction_sim  seed=3  n=1500  engine=C:\Users\User\Desktop\Classes\MBA\game\model-sim.js  catalog=465 bulls
+
+[passive] family_survival active (all AI policy, live pkg): seat share 19.8%  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS  G5  49.6%/0.00
+  shares: cost_lea 12.4, elite_ge 10.1, rapid_ex 13.7, conserva 17.9, family_s 19.8, seedstoc 14.7, naive_ro 11.3, passive 0.0
+
+[passive] family_survival default board, bids anchor x1 cap 20%: seat share 5.1%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  49.2%/0.07
+  shares: cost_lea 16.2, elite_ge 15.2, rapid_ex 16.4, conserva 16.4, family_s 5.1, seedstoc 18.6, naive_ro 12.1, passive 0.0
+
+[passive] family_survival hold (never bids): seat share 3.4%  G1:F G2:P G3:P G4:P G5:P G6:P ALL:FAIL  G5  48.4%/0.08
+  shares: cost_lea 16.2, elite_ge 14.1, rapid_ex 17.3, conserva 14.5, family_s 3.4, seedstoc 21.7, naive_ro 12.9, passive 0.0

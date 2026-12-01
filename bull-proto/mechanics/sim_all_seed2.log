@@ -1,0 +1,354 @@
+live_auction_sim  seed=2  n=1500  engine=C:\Users\User\Desktop\Classes\MBA\game\model-sim.js  catalog=465 bulls
+
+=== sealed  {"format":"sealed","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 12.2, elite_ge 11.1, rapid_ex 15.6, conserva 17.5, family_s 17.9, seedstoc 12.7 | naive 13.1 passive 0.0
+  G5 overpaid  43.0%  corr(spend,win) -0.008  | G6 misalloc all  67.6% affordable  27.9%
+  sold 40825 judged 14966 unsold   0.0%  mean paid/realized 1.04
+  corr(log overpay, true quality) 0.000  corr(log overpay, hidden shift) 0.000
+  overpaid last lot of year   n/a vs other lots   n/a
+  by tier: premium 42% (n=6571, paid $69.4K real $75.7K); commercial 50% (n=1146, paid $25.8K real $28.4K); mid 44% (n=5270, paid $48.3K real $53.1K); elite 41% (n=1979, paid $78.9K real $85.3K)
+  by buyer: naive_ro 74%, seedstoc 52%, cost_lea 15%, elite_ge 53%, conserva 15%, family_s 31%, rapid_ex 37%
+  (2.0s)
+
+=== dutch  {"format":"dutch","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 12.2, elite_ge 11.3, rapid_ex 15.8, conserva 16.3, family_s 18.6, seedstoc 14.9 | naive 10.9 passive 0.1
+  G5 overpaid  42.3%  corr(spend,win) -0.017  | G6 misalloc all  67.3% affordable  27.4%
+  sold 40764 judged 14961 unsold   2.9%  mean paid/realized 1.04
+  corr(log overpay, true quality) -0.075  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  99.2%  paid/2nd-highest 1.474  winner pushed past own opening max   0.0%
+  overpaid last lot of year  40.3% vs other lots  42.8%
+  by tier: premium 41% (n=6460, paid $69.1K real $75.6K); mid 43% (n=5302, paid $48.2K real $53.7K); elite 39% (n=2017, paid $77.3K real $84.1K); commercial 51% (n=1182, paid $26.2K real $27.8K)
+  by buyer: naive_ro 74%, seedstoc 50%, cost_lea 14%, elite_ge 50%, conserva 21%, rapid_ex 37%, family_s 29%
+  (1.8s)
+
+=== eng  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.3, elite_ge 10.9, rapid_ex 14.8, conserva 16.7, family_s 17.0, seedstoc 14.6 | naive 12.7 passive 0.0
+  G5 overpaid  21.5%  corr(spend,win) 0.010  | G6 misalloc all  67.5% affordable  30.5%
+  sold 40864 judged 14974 unsold   2.7%  mean paid/realized 0.81
+  corr(log overpay, true quality) -0.025  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  98.0%  paid/2nd-highest 1.014  winner pushed past own opening max   0.0%
+  overpaid last lot of year  19.4% vs other lots  22.0%
+  by tier: premium 21% (n=6536, paid $54.8K real $76.7K); elite 18% (n=1999, paid $61.5K real $85.4K); mid 22% (n=5249, paid $36.8K real $53.4K); commercial 30% (n=1190, paid $19.2K real $28.8K)
+  by buyer: naive_ro 44%, seedstoc 21%, cost_lea 5%, elite_ge 25%, family_s 14%, rapid_ex 20%, conserva 12%
+  (1.8s)
+
+=== eng_inc2  {"format":"eng","incPct":0.02,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 16.7, elite_ge 13.1, rapid_ex 12.8, conserva 14.9, family_s 16.1, seedstoc 13.8 | naive 12.5 passive 0.0
+  G5 overpaid  22.5%  corr(spend,win) 0.056  | G6 misalloc all  67.3% affordable  30.2%
+  sold 40789 judged 14971 unsold   2.8%  mean paid/realized 0.82
+  corr(log overpay, true quality) -0.027  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  99.2%  paid/2nd-highest 1.022  winner pushed past own opening max   0.0%
+  overpaid last lot of year  20.6% vs other lots  22.9%
+  by tier: premium 21% (n=6424, paid $54.6K real $76.9K); elite 19% (n=2013, paid $61.4K real $85.2K); mid 24% (n=5346, paid $36.8K real $53.2K); commercial 30% (n=1188, paid $19.1K real $28.3K)
+  by buyer: naive_ro 46%, seedstoc 22%, cost_lea 5%, elite_ge 27%, family_s 18%, rapid_ex 21%, conserva 11%
+  (1.9s)
+
+=== eng_inc10  {"format":"eng","incPct":0.1,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.3, elite_ge 13.2, rapid_ex 14.7, conserva 16.4, family_s 16.7, seedstoc 14.2 | naive 11.5 passive 0.0
+  G5 overpaid  21.9%  corr(spend,win) 0.015  | G6 misalloc all  67.5% affordable  30.8%
+  sold 40742 judged 14971 unsold   3.0%  mean paid/realized 0.81
+  corr(log overpay, true quality) -0.003  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  96.0%  paid/2nd-highest 1.021  winner pushed past own opening max   0.0%
+  overpaid last lot of year  20.2% vs other lots  22.4%
+  by tier: premium 22% (n=6350, paid $54.7K real $75.5K); elite 19% (n=2029, paid $61.8K real $85.0K); mid 22% (n=5341, paid $36.5K real $53.2K); commercial 28% (n=1251, paid $18.8K real $28.8K)
+  by buyer: naive_ro 45%, seedstoc 22%, elite_ge 25%, cost_lea 5%, rapid_ex 21%, conserva 9%, family_s 19%
+  (1.5s)
+
+=== eng_hidden  {"format":"eng","incPct":0.05,"hiddenSd":0.5,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 15.0, elite_ge 12.0, rapid_ex 13.5, conserva 16.1, family_s 17.1, seedstoc 14.7 | naive 11.6 passive 0.0
+  G5 overpaid  24.4%  corr(spend,win) 0.042  | G6 misalloc all  67.8% affordable  31.3%
+  sold 40835 judged 14969 unsold   2.7%  mean paid/realized 0.86
+  corr(log overpay, true quality) -0.155  corr(log overpay, hidden shift) -0.302
+  live: highest-willingness won  98.0%  paid/2nd-highest 1.038  winner pushed past own opening max   0.0%
+  overpaid last lot of year  23.2% vs other lots  24.7%
+  by tier: premium 23% (n=6413, paid $54.9K real $76.1K); mid 27% (n=5394, paid $36.3K real $52.1K); commercial 31% (n=1177, paid $18.7K real $29.0K); elite 18% (n=1985, paid $62.3K real $85.2K)
+  by buyer: seedstoc 25%, naive_ro 47%, elite_ge 26%, cost_lea 8%, conserva 17%, family_s 29%, rapid_ex 25%
+  (1.7s)
+
+=== sealed_hidden  {"format":"sealed","incPct":0.05,"hiddenSd":0.5,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 12.5, elite_ge 11.9, rapid_ex 13.8, conserva 15.7, family_s 19.8, seedstoc 15.7 | naive 10.5 passive 0.0
+  G5 overpaid  44.6%  corr(spend,win) 0.001  | G6 misalloc all  67.9% affordable  28.1%
+  sold 40811 judged 14964 unsold   2.8%  mean paid/realized 1.10
+  corr(log overpay, true quality) -0.175  corr(log overpay, hidden shift) -0.288
+  live: highest-willingness won 100.0%  paid/2nd-highest NaN  winner pushed past own opening max   0.0%
+  overpaid last lot of year  43.9% vs other lots  44.8%
+  by tier: premium 44% (n=6569, paid $69.0K real $74.0K); mid 46% (n=5247, paid $48.5K real $52.7K); commercial 50% (n=1155, paid $26.4K real $29.4K); elite 41% (n=1993, paid $78.4K real $84.1K)
+  by buyer: seedstoc 52%, naive_ro 75%, elite_ge 52%, rapid_ex 38%, cost_lea 18%, family_s 36%, conserva 25%
+  (1.5s)
+
+=== eng_fast  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.25,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 14.4, elite_ge 11.2, rapid_ex 13.8, conserva 14.4, family_s 16.9, seedstoc 16.5 | naive 12.8 passive 0.0
+  G5 overpaid  24.6%  corr(spend,win) 0.031  | G6 misalloc all  67.0% affordable  29.8%
+  sold 40852 judged 14971 unsold   2.7%  mean paid/realized 0.84
+  corr(log overpay, true quality) -0.026  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  94.9%  paid/2nd-highest 1.037  winner pushed past own opening max   5.3%
+  overpaid last lot of year  22.2% vs other lots  25.2%
+  by tier: premium 24% (n=6533, paid $56.3K real $76.9K); elite 20% (n=1980, paid $63.7K real $85.6K); mid 26% (n=5246, paid $37.8K real $53.6K); commercial 31% (n=1212, paid $19.1K real $28.1K)
+  by buyer: naive_ro 51%, seedstoc 25%, elite_ge 27%, cost_lea 6%, rapid_ex 25%, family_s 23%, conserva 16%
+  (1.7s)
+
+=== eng_esc  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.05,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.3, elite_ge 10.9, rapid_ex 14.8, conserva 16.7, family_s 17.0, seedstoc 14.6 | naive 12.7 passive 0.0
+  G5 overpaid  21.5%  corr(spend,win) 0.010  | G6 misalloc all  67.5% affordable  30.5%
+  sold 40864 judged 14974 unsold   2.7%  mean paid/realized 0.81
+  corr(log overpay, true quality) -0.025  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  98.0%  paid/2nd-highest 1.014  winner pushed past own opening max   0.0%
+  overpaid last lot of year  19.4% vs other lots  22.0%
+  by tier: premium 21% (n=6536, paid $54.8K real $76.7K); elite 18% (n=1999, paid $61.5K real $85.4K); mid 22% (n=5249, paid $36.8K real $53.4K); commercial 30% (n=1190, paid $19.2K real $28.8K)
+  by buyer: naive_ro 44%, seedstoc 21%, cost_lea 5%, elite_ge 25%, family_s 14%, rapid_ex 20%, conserva 12%
+  (1.7s)
+
+=== eng_last  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0.25,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.7, elite_ge 13.9, rapid_ex 14.1, conserva 14.6, family_s 15.8, seedstoc 15.3 | naive 12.6 passive 0.0
+  G5 overpaid  25.1%  corr(spend,win) 0.030  | G6 misalloc all  67.9% affordable  31.9%
+  sold 40962 judged 14973 unsold   2.4%  mean paid/realized 0.85
+  corr(log overpay, true quality) -0.010  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  95.2%  paid/2nd-highest 1.040  winner pushed past own opening max   5.5%
+  overpaid last lot of year  34.7% vs other lots  22.7%
+  by tier: premium 25% (n=6538, paid $56.3K real $75.2K); elite 21% (n=2003, paid $63.4K real $84.0K); mid 26% (n=5284, paid $37.6K real $52.6K); commercial 32% (n=1148, paid $19.1K real $27.9K)
+  by buyer: naive_ro 48%, seedstoc 24%, cost_lea 6%, elite_ge 30%, conserva 16%, rapid_ex 34%, family_s 28%
+  (1.7s)
+
+=== eng_learn  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0.5}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 14.3, elite_ge 12.4, rapid_ex 15.1, conserva 16.3, family_s 15.7, seedstoc 14.9 | naive 11.3 passive 0.0
+  G5 overpaid  16.7%  corr(spend,win) 0.039  | G6 misalloc all  67.8% affordable  32.6%
+  sold 40861 judged 14982 unsold   2.7%  mean paid/realized 0.76
+  corr(log overpay, true quality) -0.019  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.5%  paid/2nd-highest 0.955  winner pushed past own opening max   0.0%
+  overpaid last lot of year  15.1% vs other lots  17.2%
+  by tier: premium 15% (n=6377, paid $49.9K real $76.1K); commercial 26% (n=1199, paid $16.6K real $28.1K); mid 17% (n=5375, paid $33.2K real $53.0K); elite 15% (n=2031, paid $59.3K real $84.6K)
+  by buyer: naive_ro 36%, seedstoc 14%, cost_lea 5%, elite_ge 17%, family_s 12%, rapid_ex 21%, conserva 7%
+  (1.8s)
+
+=== eng_esc2_10  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.02,"lastBoost":0,"temper":false,"learn":0,"escMax":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.6, elite_ge 12.2, rapid_ex 14.9, conserva 15.9, family_s 15.7, seedstoc 15.0 | naive 12.6 passive 0.1
+  G5 overpaid  30.6%  corr(spend,win) 0.024  | G6 misalloc all  67.7% affordable  29.1%
+  sold 40746 judged 14979 unsold   2.9%  mean paid/realized 0.90
+  corr(log overpay, true quality) -0.023  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  98.0%  paid/2nd-highest 1.114  winner pushed past own opening max  19.9%
+  overpaid last lot of year  28.2% vs other lots  31.2%
+  by tier: premium 30% (n=6516, paid $60.3K real $76.0K); elite 28% (n=1982, paid $67.5K real $84.3K); mid 31% (n=5308, paid $40.0K real $52.5K); commercial 35% (n=1173, paid $20.6K real $28.1K)
+  by buyer: naive_ro 57%, seedstoc 34%, elite_ge 37%, cost_lea 7%, rapid_ex 38%, conserva 18%, family_s 27%
+  (1.8s)
+
+=== eng_esc3_15  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.03,"lastBoost":0,"temper":false,"learn":0,"escMax":0.15}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.7, elite_ge 12.7, rapid_ex 13.9, conserva 15.3, family_s 17.5, seedstoc 14.9 | naive 11.9 passive 0.0
+  G5 overpaid  33.6%  corr(spend,win) 0.028  | G6 misalloc all  67.5% affordable  28.7%
+  sold 40755 judged 14975 unsold   2.9%  mean paid/realized 0.93
+  corr(log overpay, true quality) 0.001  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.9%  paid/2nd-highest 1.158  winner pushed past own opening max  28.3%
+  overpaid last lot of year  30.8% vs other lots  34.3%
+  by tier: premium 34% (n=6377, paid $62.3K real $75.1K); mid 33% (n=5295, paid $41.7K real $52.7K); commercial 34% (n=1182, paid $21.7K real $29.2K); elite 32% (n=2121, paid $70.3K real $84.0K)
+  by buyer: naive_ro 59%, seedstoc 40%, cost_lea 8%, elite_ge 43%, conserva 23%, rapid_ex 36%, family_s 36%
+  (2.6s)
+
+=== eng_esc3_25  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.03,"lastBoost":0,"temper":false,"learn":0,"escMax":0.25}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 11.9, elite_ge 12.9, rapid_ex 15.5, conserva 14.5, family_s 18.7, seedstoc 15.3 | naive 11.1 passive 0.1
+  G5 overpaid  40.8%  corr(spend,win) -0.001  | G6 misalloc all  67.8% affordable  28.8%
+  sold 40746 judged 14962 unsold   3.0%  mean paid/realized 1.01
+  corr(log overpay, true quality) 0.005  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.6%  paid/2nd-highest 1.242  winner pushed past own opening max  41.0%
+  overpaid last lot of year  39.1% vs other lots  41.2%
+  by tier: premium 41% (n=6480, paid $67.3K real $75.2K); mid 40% (n=5160, paid $45.3K real $53.1K); commercial 45% (n=1205, paid $23.4K real $28.6K); elite 39% (n=2117, paid $74.9K real $82.8K)
+  by buyer: naive_ro 66%, seedstoc 51%, cost_lea 11%, elite_ge 54%, rapid_ex 47%, family_s 44%, conserva 29%
+  (3.0s)
+
+=== eng_esc5_15  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.05,"lastBoost":0,"temper":false,"learn":0,"escMax":0.15}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.9, elite_ge 11.9, rapid_ex 13.5, conserva 16.8, family_s 16.7, seedstoc 15.5 | naive 11.7 passive 0.0
+  G5 overpaid  33.8%  corr(spend,win) 0.021  | G6 misalloc all  67.7% affordable  29.2%
+  sold 40776 judged 14958 unsold   2.9%  mean paid/realized 0.94
+  corr(log overpay, true quality) -0.005  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.9%  paid/2nd-highest 1.164  winner pushed past own opening max  28.5%
+  overpaid last lot of year  31.8% vs other lots  34.3%
+  by tier: premium 34% (n=6410, paid $62.1K real $74.7K); mid 33% (n=5367, paid $41.8K real $53.1K); commercial 38% (n=1251, paid $22.0K real $28.5K); elite 31% (n=1930, paid $70.5K real $83.9K)
+  by buyer: naive_ro 58%, seedstoc 40%, cost_lea 8%, elite_ge 45%, conserva 25%, rapid_ex 39%, family_s 31%
+  (2.2s)
+
+=== eng_esc5_30  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0.05,"lastBoost":0,"temper":false,"learn":0,"escMax":0.3}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 10.9, elite_ge 13.7, rapid_ex 13.9, conserva 17.9, family_s 17.5, seedstoc 14.6 | naive 11.4 passive 0.0
+  G5 overpaid  44.8%  corr(spend,win) -0.005  | G6 misalloc all  67.5% affordable  28.2%
+  sold 40819 judged 14968 unsold   2.8%  mean paid/realized 1.04
+  corr(log overpay, true quality) -0.007  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.2%  paid/2nd-highest 1.295  winner pushed past own opening max  47.7%
+  overpaid last lot of year  43.7% vs other lots  45.1%
+  by tier: premium 45% (n=6431, paid $70.2K real $76.1K); elite 44% (n=1982, paid $78.8K real $84.3K); mid 45% (n=5342, paid $47.1K real $53.0K); commercial 45% (n=1213, paid $24.1K real $29.4K)
+  by buyer: naive_ro 69%, seedstoc 58%, cost_lea 12%, elite_ge 61%, conserva 35%, family_s 50%, rapid_ex 53%
+  (1.9s)
+
+=== eng_hidden1  {"format":"eng","incPct":0.05,"hiddenSd":1,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 14.9, elite_ge 12.1, rapid_ex 13.7, conserva 16.2, family_s 17.3, seedstoc 13.7 | naive 12.0 passive 0.1
+  G5 overpaid  28.4%  corr(spend,win) 0.031  | G6 misalloc all  68.6% affordable  32.0%
+  sold 40868 judged 14976 unsold   2.7%  mean paid/realized 0.98
+  corr(log overpay, true quality) -0.357  corr(log overpay, hidden shift) -0.472
+  live: highest-willingness won  98.0%  paid/2nd-highest 1.017  winner pushed past own opening max   0.0%
+  overpaid last lot of year  27.3% vs other lots  28.7%
+  by tier: premium 26% (n=6503, paid $54.7K real $73.7K); mid 32% (n=5266, paid $36.3K real $52.2K); commercial 38% (n=1208, paid $18.6K real $29.2K); elite 21% (n=1999, paid $61.8K real $83.9K)
+  by buyer: seedstoc 28%, naive_ro 50%, elite_ge 30%, cost_lea 12%, conserva 31%, family_s 31%, rapid_ex 33%
+  (1.8s)
+
+=== eng_fail10  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.8, elite_ge 14.3, rapid_ex 14.3, conserva 16.7, family_s 15.4, seedstoc 14.0 | naive 11.6 passive 0.0
+  G5 overpaid  30.8%  corr(spend,win) 0.026  | G6 misalloc all  66.0% affordable  31.2%
+  sold 41004 judged 14975 unsold   2.3%  mean paid/realized 1.00
+  corr(log overpay, true quality) -0.011  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  98.1%  paid/2nd-highest 1.013  winner pushed past own opening max   0.0%
+  overpaid last lot of year  28.6% vs other lots  31.4%
+  by tier: premium 30% (n=6480, paid $55.6K real $70.6K); commercial 34% (n=1185, paid $19.2K real $27.6K); mid 32% (n=5291, paid $37.2K real $49.1K); elite 29% (n=2019, paid $63.4K real $79.6K)
+  by buyer: seedstoc 30%, naive_ro 53%, elite_ge 33%, cost_lea 15%, family_s 31%, rapid_ex 26%, conserva 24%
+  (1.8s)
+
+=== eng_fail15  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0,"escE":0,"lastBoost":0,"temper":false,"learn":0,"failP":0.15}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.1, elite_ge 12.7, rapid_ex 12.5, conserva 16.3, family_s 16.9, seedstoc 16.3 | naive 12.3 passive 0.0
+  G5 overpaid  34.6%  corr(spend,win) 0.015  | G6 misalloc all  65.4% affordable  31.4%
+  sold 41054 judged 14988 unsold   2.2%  mean paid/realized 1.08
+  corr(log overpay, true quality) -0.010  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  97.9%  paid/2nd-highest 1.032  winner pushed past own opening max   0.0%
+  overpaid last lot of year  33.5% vs other lots  34.8%
+  by tier: premium 35% (n=6480, paid $56.1K real $68.1K); commercial 39% (n=1163, paid $19.1K real $26.0K); mid 34% (n=5357, paid $37.4K real $48.2K); elite 32% (n=1988, paid $63.9K real $77.5K)
+  by buyer: seedstoc 34%, naive_ro 54%, elite_ge 37%, cost_lea 19%, family_s 37%, rapid_ex 41%, conserva 29%
+  (1.7s)
+
+=== eng_pkg  {"format":"eng","incPct":0.05,"hiddenSd":0.5,"fastP":0.15,"escE":0.04,"lastBoost":0.2,"temper":false,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.7, elite_ge 11.8, rapid_ex 14.2, conserva 14.9, family_s 17.7, seedstoc 14.8 | naive 12.9 passive 0.0
+  G5 overpaid  26.0%  corr(spend,win) 0.027  | G6 misalloc all  67.9% affordable  31.2%
+  sold 40928 judged 14974 unsold   2.5%  mean paid/realized 0.87
+  corr(log overpay, true quality) -0.149  corr(log overpay, hidden shift) -0.299
+  live: highest-willingness won  95.3%  paid/2nd-highest 1.039  winner pushed past own opening max   4.1%
+  overpaid last lot of year  25.3% vs other lots  26.1%
+  by tier: premium 25% (n=6514, paid $55.9K real $75.6K); elite 20% (n=2044, paid $62.0K real $84.8K); commercial 32% (n=1201, paid $19.7K real $29.6K); mid 28% (n=5215, paid $37.4K real $53.0K)
+  by buyer: seedstoc 26%, naive_ro 49%, cost_lea 8%, elite_ge 29%, conserva 21%, rapid_ex 29%, family_s 28%
+  (1.9s)
+
+=== eng_pkg_temper  {"format":"eng","incPct":0.05,"hiddenSd":0.5,"fastP":0.15,"escE":0.04,"lastBoost":0.2,"temper":true,"learn":0}
+  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  G1 shares: cost_lea 13.8, elite_ge 11.8, rapid_ex 15.2, conserva 15.4, family_s 16.8, seedstoc 13.9 | naive 13.1 passive 0.0
+  G5 overpaid  26.9%  corr(spend,win) 0.025  | G6 misalloc all  68.3% affordable  32.4%
+  sold 40938 judged 14986 unsold   2.5%  mean paid/realized 0.88
+  corr(log overpay, true quality) -0.135  corr(log overpay, hidden shift) -0.284
+  live: highest-willingness won  94.6%  paid/2nd-highest 1.035  winner pushed past own opening max   5.1%
+  overpaid last lot of year  25.1% vs other lots  27.4%
+  by tier: premium 25% (n=6532, paid $55.8K real $74.8K); commercial 36% (n=1202, paid $18.6K real $28.0K); mid 29% (n=5228, paid $37.2K real $52.7K); elite 22% (n=2024, paid $62.8K real $83.3K)
+  by buyer: seedstoc 28%, naive_ro 50%, rapid_ex 31%, cost_lea 8%, elite_ge 28%, family_s 36%, conserva 20%
+  (1.9s)
+
+=== pkgA  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.03,"lastBoost":0.2,"temper":false,"learn":0,"escMax":0.15,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 12.6, elite_ge 12.5, rapid_ex 11.7, conserva 17.0, family_s 19.4, seedstoc 14.6 | naive 12.3 passive 0.0
+  G5 overpaid  42.8%  corr(spend,win) 0.006  | G6 misalloc all  66.6% affordable  29.3%
+  sold 41096 judged 14974 unsold   2.1%  mean paid/realized 1.15
+  corr(log overpay, true quality) -0.000  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  95.5%  paid/2nd-highest 1.176  winner pushed past own opening max  32.3%
+  overpaid last lot of year  39.6% vs other lots  43.6%
+  by tier: premium 43% (n=6426, paid $64.8K real $70.4K); elite 40% (n=2017, paid $72.3K real $78.0K); mid 43% (n=5341, paid $42.7K real $48.5K); commercial 45% (n=1190, paid $22.1K real $26.4K)
+  by buyer: seedstoc 47%, naive_ro 66%, cost_lea 19%, elite_ge 52%, rapid_ex 50%, conserva 33%, family_s 42%
+  (1.9s)
+
+=== pkgB  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.03,"lastBoost":0.2,"temper":false,"learn":0,"escMax":0.25,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.5, elite_ge 11.5, rapid_ex 12.5, conserva 17.7, family_s 17.5, seedstoc 16.7 | naive 10.7 passive 0.0
+  G5 overpaid  50.4%  corr(spend,win) 0.019  | G6 misalloc all  66.4% affordable  29.9%
+  sold 41090 judged 14979 unsold   2.1%  mean paid/realized 1.25
+  corr(log overpay, true quality) -0.015  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  95.5%  paid/2nd-highest 1.264  winner pushed past own opening max  44.4%
+  overpaid last lot of year  47.9% vs other lots  51.0%
+  by tier: premium 51% (n=6429, paid $70.3K real $70.4K); mid 51% (n=5286, paid $46.9K real $48.5K); commercial 51% (n=1218, paid $23.0K real $25.9K); elite 48% (n=2046, paid $78.5K real $79.5K)
+  by buyer: seedstoc 60%, naive_ro 74%, cost_lea 22%, elite_ge 63%, rapid_ex 56%, conserva 41%, family_s 52%
+  (1.9s)
+
+=== pkgC  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.05,"lastBoost":0.25,"temper":false,"learn":0,"escMax":0.3,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 11.7, elite_ge 11.9, rapid_ex 16.0, conserva 16.3, family_s 19.0, seedstoc 13.9 | naive 11.1 passive 0.0
+  G5 overpaid  53.0%  corr(spend,win) -0.025  | G6 misalloc all  66.6% affordable  29.8%
+  sold 41172 judged 14980 unsold   2.0%  mean paid/realized 1.29
+  corr(log overpay, true quality) -0.002  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  95.2%  paid/2nd-highest 1.313  winner pushed past own opening max  50.5%
+  overpaid last lot of year  49.2% vs other lots  54.0%
+  by tier: premium 54% (n=6531, paid $72.6K real $70.2K); mid 52% (n=5278, paid $48.2K real $49.0K); elite 53% (n=1931, paid $81.3K real $78.7K); commercial 52% (n=1240, paid $25.1K real $27.3K)
+  by buyer: seedstoc 62%, naive_ro 76%, elite_ge 67%, cost_lea 23%, conserva 51%, family_s 57%, rapid_ex 60%
+  (1.9s)
+
+=== pkgA_temper  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.03,"lastBoost":0.2,"temper":true,"learn":0,"escMax":0.15,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 15.1, elite_ge 12.6, rapid_ex 12.9, conserva 16.0, family_s 16.6, seedstoc 15.1 | naive 11.8 passive 0.0
+  G5 overpaid  42.9%  corr(spend,win) 0.034  | G6 misalloc all  68.1% affordable  36.5%
+  sold 41120 judged 14986 unsold   2.0%  mean paid/realized 1.14
+  corr(log overpay, true quality) -0.001  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  89.3%  paid/2nd-highest 1.129  winner pushed past own opening max  22.4%
+  overpaid last lot of year  39.8% vs other lots  43.7%
+  by tier: premium 44% (n=6368, paid $62.4K real $68.5K); mid 42% (n=5381, paid $41.4K real $47.9K); elite 42% (n=2038, paid $70.0K real $76.7K); commercial 43% (n=1199, paid $21.1K real $25.9K)
+  by buyer: seedstoc 46%, naive_ro 63%, cost_lea 16%, elite_ge 51%, family_s 40%, rapid_ex 46%, conserva 27%
+  (1.9s)
+
+=== pkgB_temper  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.03,"lastBoost":0.2,"temper":true,"learn":0,"escMax":0.25,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:F ALL:FAIL
+  G1 shares: cost_lea 15.7, elite_ge 12.9, rapid_ex 14.1, conserva 17.7, family_s 16.1, seedstoc 14.6 | naive 8.9 passive 0.0
+  G5 overpaid  50.1%  corr(spend,win) 0.039  | G6 misalloc all  68.9% affordable  40.2%
+  sold 41135 judged 14983 unsold   2.0%  mean paid/realized 1.23
+  corr(log overpay, true quality) -0.010  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  84.6%  paid/2nd-highest 1.347  winner pushed past own opening max  31.0%
+  overpaid last lot of year  46.3% vs other lots  51.0%
+  by tier: premium 51% (n=6452, paid $65.3K real $67.0K); commercial 50% (n=1242, paid $22.6K real $25.2K); mid 50% (n=5302, paid $43.6K real $45.9K); elite 49% (n=1987, paid $73.4K real $75.1K)
+  by buyer: seedstoc 57%, naive_ro 68%, cost_lea 16%, rapid_ex 53%, elite_ge 60%, conserva 29%, family_s 44%
+  (2.2s)
+
+=== pkgB_learn  {"format":"eng","incPct":0.05,"hiddenSd":0,"fastP":0.15,"escE":0.03,"lastBoost":0.2,"temper":false,"learn":0.5,"escMax":0.25,"failP":0.1}
+  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  G1 shares: cost_lea 13.5, elite_ge 13.7, rapid_ex 14.3, conserva 14.3, family_s 16.3, seedstoc 16.1 | naive 11.8 passive 0.0
+  G5 overpaid  42.7%  corr(spend,win) 0.026  | G6 misalloc all  66.5% affordable  30.0%
+  sold 40981 judged 14981 unsold   2.4%  mean paid/realized 1.15
+  corr(log overpay, true quality) 0.003  corr(log overpay, hidden shift) 0.000
+  live: highest-willingness won  94.7%  paid/2nd-highest 1.179  winner pushed past own opening max  31.3%
+  overpaid last lot of year  42.0% vs other lots  42.9%
+  by tier: premium 42% (n=6497, paid $63.8K real $70.4K); mid 42% (n=5290, paid $42.0K real $48.5K); elite 44% (n=2008, paid $74.8K real $78.8K); commercial 46% (n=1186, paid $22.0K real $27.2K)
+  by buyer: seedstoc 48%, naive_ro 67%, cost_lea 18%, elite_ge 51%, conserva 30%, rapid_ex 51%, family_s 51%
+  (2.3s)
+
+SUMMARY seed=2
+  scenario         overpaid  corrSW  misAll  misAff   hiWon  pushed  unsold   corrQ  gates
+  sealed              43.0%   -0.01   67.6%   27.9%     n/a     n/a    0.0%    0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  dutch               42.3%   -0.02   67.3%   27.4%   99.2%    0.0%    2.9%   -0.08  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng                 21.5%    0.01   67.5%   30.5%   98.0%    0.0%    2.7%   -0.03  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_inc2            22.5%    0.06   67.3%   30.2%   99.2%    0.0%    2.8%   -0.03  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_inc10           21.9%    0.02   67.5%   30.8%   96.0%    0.0%    3.0%   -0.00  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_hidden          24.4%    0.04   67.8%   31.3%   98.0%    0.0%    2.7%   -0.15  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  sealed_hidden       44.6%    0.00   67.9%   28.1%  100.0%    0.0%    2.8%   -0.17  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_fast            24.6%    0.03   67.0%   29.8%   94.9%    5.3%    2.7%   -0.03  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_esc             21.5%    0.01   67.5%   30.5%   98.0%    0.0%    2.7%   -0.03  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_last            25.1%    0.03   67.9%   31.9%   95.2%    5.5%    2.4%   -0.01  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_learn           16.7%    0.04   67.8%   32.6%   97.5%    0.0%    2.7%   -0.02  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_esc2_10         30.6%    0.02   67.7%   29.1%   98.0%   19.9%    2.9%   -0.02  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_esc3_15         33.6%    0.03   67.5%   28.7%   97.9%   28.3%    2.9%    0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_esc3_25         40.8%   -0.00   67.8%   28.8%   97.6%   41.0%    3.0%    0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_esc5_15         33.8%    0.02   67.7%   29.2%   97.9%   28.5%    2.9%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_esc5_30         44.8%   -0.00   67.5%   28.2%   97.2%   47.7%    2.8%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_hidden1         28.4%    0.03   68.6%   32.0%   98.0%    0.0%    2.7%   -0.36  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_fail10          30.8%    0.03   66.0%   31.2%   98.1%    0.0%    2.3%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_fail15          34.6%    0.01   65.4%   31.4%   97.9%    0.0%    2.2%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  eng_pkg             26.0%    0.03   67.9%   31.2%   95.3%    4.1%    2.5%   -0.15  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  eng_pkg_temper      26.9%    0.02   68.3%   32.4%   94.6%    5.1%    2.5%   -0.14  G1:P G2:P G3:P G4:P G5:F G6:P ALL:FAIL
+  pkgA                42.8%    0.01   66.6%   29.3%   95.5%   32.3%    2.1%   -0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  pkgB                50.4%    0.02   66.4%   29.9%   95.5%   44.4%    2.1%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  pkgC                53.0%   -0.03   66.6%   29.8%   95.2%   50.5%    2.0%   -0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  pkgA_temper         42.9%    0.03   68.1%   36.5%   89.3%   22.4%    2.0%   -0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS
+  pkgB_temper         50.1%    0.04   68.9%   40.2%   84.6%   31.0%    2.0%   -0.01  G1:P G2:P G3:P G4:P G5:P G6:F ALL:FAIL
+  pkgB_learn          42.7%    0.03   66.5%   30.0%   94.7%   31.3%    2.4%    0.00  G1:P G2:P G3:P G4:P G5:P G6:P ALL:PASS

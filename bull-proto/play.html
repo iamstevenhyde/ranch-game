@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bull Market | prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_house/house.css">
+<link rel="stylesheet" href="proto.css">
+<script src="../_house/house.js"></script>
+<script src="../county-geo.js"></script>
+<script src="icons.js"></script>
+<script src="geomap.js"></script>
+<script src="data.js"></script>
+<script src="auction.js"></script>
+</head>
+<body>
+<div class="screen narrow" id="app"></div>
+<script>
+/* PROTOTYPE. ?s=join|lobby|call|prepare|trial|reward|return|ended
+   ?n=3|4|5 team size  ?role=buyer|paddle|scout|herdsman|banker|dealmaker|partner
+   ?bid=win|out presets the auction  ?locks=all|others presets the plan locks  ?still=1 stops the faked teammates
+   All data from data.js, nothing is saved. */
+(function () {
+  'use strict';
+  var Q = {}; location.search.replace(/^\?/, '').split('&').forEach(function (p) { if (!p) return; var kv = p.split('='); Q[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || ''); });
+  var S = Q.s || 'call', N = FAKE.sizes[Q.n] ? +Q.n : 4, MEMBERS = FAKE.sizes[N];
+  var ROLE = MEMBERS.some(function (m) { return m.role === Q.role; }) ? Q.role : MEMBERS[0].role;
+  if (Q.theme) document.documentElement.setAttribute('data-theme', Q.theme);
+  var I = function (n, c) { return Icons.i(n, c); };
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+  var money = function (n, o) { return House.money(n, o || { compact: true }); };
+  var photo = function (idx) { return FAKE.bullPhotos[idx % FAKE.bullPhotos.length]; };
+  var app = $('#app');
+  var me = MEMBERS.filter(function (m) { return m.role === ROLE; })[0];
+  var COVERS = FAKE.roles[ROLE].covers;
+  var HOLDS_PADDLE = COVERS.indexOf('paddle') >= 0;
+  var PADDLE = MEMBERS.filter(function (m) { return FAKE.roles[m.role].covers.indexOf('paddle') >= 0; })[0];
+  var STAGES = [['bell', 'Call'], ['list', 'Prepare'], ['gavel', 'Trial'], ['trophy', 'Reward'], ['loop', 'Return']];
+  var STAGE_OF = { call: 0, prepare: 1, trial: 2, reward: 3, 'return': 4 };
+  function qs(extra) { var o = { s: S, n: N, role: ROLE }; for (var k in extra) o[k] = extra[k]; return '?' + Object.keys(o).filter(function (k) { return o[k] !== undefined && o[k] !== null && o[k] !== ''; }).map(function (k) { return k + '=' + o[k]; }).join('&'); }
+
+  /* ---------- shared parts ---------- */
+  function info(key) { return '<button class="info" data-g="' + key + '" aria-label="What is this"></button>'; }
+  function top(year, right) {
+    return '<header class="top"><a class="mark" href="index.html"><i>B</i><b>Bull Market</b></a>' +
+      '<div class="round">' + (year === 0 ? 'Year <b>0</b>' : 'Year <b>' + year + '</b> of ' + FAKE.years) + '</div>' +
+      (right || '<a class="role" data-role>' + I(FAKE.roles[ROLE].icon) + me.name + ' · ' + FAKE.roles[ROLE].label + '</a>') + '</header>';
+  }
+  function path(stage) {
+    var n = STAGE_OF[stage]; if (n === undefined) return '';
+    return '<nav class="path" aria-label="Where you are">' + STAGES.map(function (s, i) {
+      return '<div class="st' + (i < n ? ' done' : i === n ? ' now' : '') + '"><i>' + I(i < n ? 'check' : s[0]) + '</i><span>' + s[1] + '</span></div>';
+    }).join('') + '</nav>';
+  }
+  function strip(r, d) {
+    d = d || {};
+    function dd(k) { return d[k] ? '<span class="d ' + (d[k] > 0 ? 'up' : 'down') + '">' + (d[k] > 0 ? '+' : '−') + Math.abs(d[k]) + '</span>' : ''; }
+    function st(icon, v, k, cls) { return '<div class="stat"><span class="v' + (cls || '') + '">' + I(icon) + v + '</span><span class="k">' + k + '</span></div>'; }
+    return '<div class="status strip">' +
+      st('cash', money(r.cash), 'cash', d.cash < 0 ? ' down' : d.cash > 0 ? ' up' : '') +
+      st('cow', r.herd.toLocaleString() + dd('herd'), 'herd') +
+      st('bull', r.bulls + '<small>/' + r.bullsNeed + '</small>', 'bulls') +
+      st('hand', r.hands + '<small>/' + r.handsNeed + '</small>', 'crew') +
+      st('rep', r.rep + dd('rep'), 'rep') + '</div>';
+  }
+  function actions(html) { return '<div class="actions">' + html + '</div>'; }
+  function switcher() {
+    if (['lobby', 'prepare', 'trial'].indexOf(S) < 0) return '';
+    return '<div class="switcher" aria-label="Prototype: team size and phone"><span>' + [3, 4, 5].map(function (k) {
+      return '<a href="' + qs({ n: k, role: FAKE.sizes[k][0].role, bid: Q.bid, locks: Q.locks }) + '" class="' + (k === N ? 'on' : '') + '">' + k + '</a>';
+    }).join('') + '</span><span>' + MEMBERS.map(function (m) {
+      return '<a href="' + qs({ role: m.role, bid: Q.bid, locks: Q.locks }) + '" class="' + (m.role === ROLE ? 'on' : '') + '">' + FAKE.roles[m.role].label + '</a>';
+    }).join('') + '</span></div>';
+  }
+  function sheet(key) {
+    var g = FAKE.gloss[key]; var icon = 'info';
+    if (!g) { var c = FAKE.culls.filter(function (x) { return 'cull_' + x.key === key; })[0]; if (c) { g = c.gloss; icon = c.icon; } }
+    if (!g) return;
+    if (icon === 'info') icon = { cap: 'cash', spend: 'cash', crew: 'hand', objective: 'tag', guide: 'beef', tier: 'beef', equity: 'cash', land: 'land', exposure: 'drought', vet: 'vet', deals: 'handshake', chips: 'paddle' }[key] || (Icons.names.indexOf(key) >= 0 ? key : 'info');
+    var el = document.createElement('div'); el.className = 'sheet';
+    el.innerHTML = '<div class="card"><h4>' + I(icon) + g[0] + '</h4><p>' + g[1] + '</p><button class="btn">Got it</button></div>';
+    el.addEventListener('click', function (e) { if (e.target === el || e.target.classList.contains('btn')) el.remove(); });
+    document.body.appendChild(el);
+  }
+  function world(w) {
+    var dr = w.drought === 'severe' ? 'Severe' : w.drought === 'mild' ? 'Mild' : 'None';
+    var sh = { calm: 'Calm', rate_hike: 'Rates up', export_boom: 'Export boom', market_soft: 'Soft' }[w.shock] || w.shock;
+    return '<div class="world">' +
+      '<div class="w">' + I(w.droughtV > 0.5 ? 'drought' : 'water') + '<b>' + dr + '</b><span class="k">drought' + info('drought') + '</span></div>' +
+      '<div class="w">' + I('feeder') + '<b>' + w.feeder.toFixed(2) + '</b><span class="k">feeder' + info('feeder') + '</span></div>' +
+      '<div class="w">' + I('bank') + '<b>' + sh + '</b><span class="k">market</span></div></div>';
+  }
+  function seg(name, opts, val) {
+    return '<div class="seg" data-seg="' + name + '">' + opts.map(function (o) {
+      return '<button data-v="' + o[0] + '" class="' + (String(o[0]) === String(val) ? 'sel' : '') + '">' + I(o[1]) + o[2] + (o[3] ? '<small>' + o[3] + '</small>' : '') + '</button>';
+    }).join('') + '</div>';
+  }
+  function chips(name, opts, vals, multi) {
+    return '<div class="chips" data-chips="' + name + '" data-multi="' + (multi ? 1 : 0) + '">' + opts.map(function (o) {
+      return '<button data-v="' + o[0] + '" class="' + (vals.indexOf(o[0]) >= 0 ? 'sel' : '') + '">' + I(o[1]) + o[2] + '</button>';
+    }).join('') + '</div>';
+  }
+  function field(label, gkey, body, by) {
+    return '<div class="field"><span class="k">' + label + (gkey ? info(gkey) : '') + (by ? '<span class="by">' + by + '</span>' : '') + '</span>' + body + '</div>';
+  }
+  function scorecard(compact) {
+    return '<div class="card objective' + (compact ? ' compact' : '') + '"><div class="seal">' + I('dna', 'lg') + '</div><div><h3>' + FAKE.objective.label + info('objective') + '</h3>' + (compact ? '' : '<span class="lead">' + FAKE.objective.line + '</span>') + '</div>' +
+      '<div class="kpis">' + FAKE.objective.kpi.map(function (k) { return '<span>' + I(k[0]) + k[1] + ' <b>' + k[2] + '%</b></span>'; }).join('') + '</div></div>';
+  }
+
+  /* ---------- screens ---------- */
+  var R = {};
+  R.join = function () {
+    app.innerHTML = '<header class="top"><a class="mark"><i>B</i><b>Bull Market</b></a><div class="round">Join</div><span></span></header>' +
+      '<main class="play"><p class="title-art">Bull Market<small>MBA 546 · ranch strategy</small></p>' +
+      '<div class="field"><label for="code">Team code</label><input class="code" id="code" placeholder="BULL7" maxlength="5"></div>' +
+      '<div class="field"><label for="nm">Your name</label><input id="nm" placeholder="Maya"></div>' +
+      '<div class="card quiet"><span class="k">one phone, one role</span><div class="rolelist">' + ['buyer', 'herdsman', 'banker', 'dealmaker'].map(function (k) { return '<span>' + I(FAKE.roles[k].icon) + FAKE.roles[k].label + '</span>'; }).join('') + '</div></div></main>' +
+      actions('<button class="btn act lg">Join team</button>');
+  };
+  R.lobby = function () {
+    app.innerHTML = '<header class="top"><a class="mark"><i>B</i><b>Bull Market</b></a><div class="round">Lobby · ' + N + ' phones</div><span></span></header>' + switcher() +
+      '<main class="play"><div class="draw-title"><span class="k">Team</span><h2>' + FAKE.team.name + '</h2></div>' +
+      '<div class="draw">' + MEMBERS.map(function (m, i) {
+        var r = FAKE.roles[m.role];
+        return '<div class="seat' + (m.role === ROLE ? ' me' : '') + '" style="--i:' + i + '"><div class="face r">' + I(r.icon) + '</div><b>' + m.name + '</b><small>' + r.label + '</small></div>';
+      }).join('') + '</div>' +
+      '<div class="card"><span class="k">' + I(FAKE.roles[ROLE].icon) + ' you hold the ' + FAKE.roles[ROLE].label + '</span><p class="lead" style="margin:var(--s1) 0 0">' + FAKE.roles[ROLE].does + '. Tap a seat to swap.</p></div>' +
+      '<div class="card quiet center"><span class="k">' + I('team') + ' 6 teams in · waiting for the host</span></div></main>' +
+      actions('<button class="btn quiet">Swap role</button><button class="btn act">Ready</button>');
+  };
+
+  /* call: the real map as the selector, one county's ranches at a time */
+  R.call = function () {
+    var sel = Q.county || 'beaver', pick = Q.ranch || 'r7';
+    /* year 0 uses the same lock loop as Prepare: every phone locks the pick; changing the pick resets every lock */
+    var callLocks = {}, callTimers = [];
+    function resetCallLocks() { callTimers.forEach(clearTimeout); callTimers = []; if (Object.keys(callLocks).length) { callLocks = {}; House.toast('Pick changed. Locks reset.'); } }
+    function callLocked() { return MEMBERS.filter(function (m) { return callLocks[m.name]; }).length; }
+    var counts = {}; FAKE.ranches.forEach(function (r) { counts[r.county] = (counts[r.county] || 0) + 1; });
+    function draw() {
+      var c = FAKE.counties.filter(function (x) { return x.id === sel; })[0];
+      var list = FAKE.ranches.filter(function (r) { return r.county === sel; });
+      var chosen = list.filter(function (r) { return r.id === pick; })[0] || list[0]; pick = chosen.id;
+      app.innerHTML = top(0) + path('call') +
+        '<main class="play"><h2>' + I('bell') + 'Pick a ranch<small>' + money(FAKE.startCash) + ' to spend</small></h2>' + scorecard(true) +
+        '<p class="lead">' + I('pin') + ' Tap a county · the number is ranches for sale</p>' +
+        '<div class="map">' + GeoMap({ W: 390, H: 290, sel: sel, counties: FAKE.counties.map(function (x) { return { id: x.id, name: x.name, count: counts[x.id] || 0 }; }) }) + '</div>' +
+        '<div class="ranches">' + list.map(function (r) {
+          var u = Icons.unit(r.cap);
+          return '<div class="card pick' + (r.id === pick ? ' sel' : '') + '" data-ranch="' + r.id + '"><h4>' + r.name + '<small>' + money(r.ask) + '</small></h4>' +
+            '<span class="pill">' + c.name + ' · ' + FAKE.regions[c.region] + '</span>' +
+            '<div class="glyphs">' + Icons.row('cow', r.herd, r.cap, u) + '<span class="k">herd ' + r.herd.toLocaleString() + ' of ' + r.cap.toLocaleString() + info('land') + '</span></div>' +
+            '<div class="glyphs">' + Icons.row('hand', r.hands, r.hands) + '<span class="k">crew ' + r.hands + '</span></div>' +
+            '<div class="facts"><span><span class="k">cash after</span><b>' + money(FAKE.startCash - r.ask) + '</b></span><span><span class="k">drought exposure' + info('exposure') + '</span><b>' + c.drought.toFixed(2) + '</b></span></div></div>';
+        }).join('') + '</div></main>' +
+        '<div class="status strip">' +
+        '<div class="stat"><span class="v">' + I('cash') + money(FAKE.startCash - chosen.ask) + '</span><span class="k">cash after</span></div>' +
+        '<div class="stat"><span class="v">' + I('cow') + chosen.herd.toLocaleString() + '</span><span class="k">herd</span></div>' +
+        '<div class="stat"><span class="v">' + I('land') + chosen.cap.toLocaleString() + '</span><span class="k">land cap</span></div>' +
+        '<div class="stat"><span class="v">' + I('hand') + chosen.hands + '</span><span class="k">crew</span></div></div>' +
+        '<div class="card plan"><div class="hd"><span class="k">' + I('team') + ' team pick · ' + chosen.name + '</span><span class="k">' + callLocked() + ' of ' + MEMBERS.length + ' locked</span></div>' +
+        '<div class="locks">' + MEMBERS.map(function (m) { return '<span class="lk' + (callLocks[m.name] ? ' on' : '') + (m.name === me.name ? ' me' : '') + '"><i>' + m.name[0] + '</i>' + m.name + '</span>'; }).join('') + '</div></div>' +
+        actions(callLocks[me.name] ? '<button class="btn block lg" disabled>' + I('lock') + 'Locked · waiting on ' + (MEMBERS.length - callLocked()) + '</button>'
+          : '<button class="btn act lg" id="buy">' + I('lock') + 'Lock: buy ' + chosen.name + ' · ' + money(chosen.ask) + '</button>');
+      $$('.map [data-c]').forEach(function (d) { d.addEventListener('click', function () { sel = d.getAttribute('data-c'); pick = null; resetCallLocks(); draw(); }); });
+      $$('[data-ranch]').forEach(function (d) { d.addEventListener('click', function () { var was = pick; pick = d.getAttribute('data-ranch'); if (pick !== was) resetCallLocks(); draw(); }); });
+      var buy = $('#buy'); if (buy) buy.addEventListener('click', function () {
+        callLocks[me.name] = true; House.toast('Locked. Waiting on the others.'); draw();
+        if (Q.still) return;
+        MEMBERS.filter(function (m) { return m.name !== me.name; }).forEach(function (m, i) {
+          callTimers.push(setTimeout(function () {
+            callLocks[m.name] = true;
+            if (callLocked() === MEMBERS.length) { House.toast('All locked. Bought ' + chosen.name + '. Year 1 starts.'); setTimeout(function () { location.search = qs({ s: 'prepare' }); }, 1200); }
+            draw();
+          }, 1500 * (i + 1)));
+        });
+      });
+    }
+    draw();
+  };
+
+  /* prepare: one shared team plan. Any phone's change shows on every phone with who changed
+     it. Each member locks; the round commits when all have locked; a change after any lock
+     resets every lock. Deals follow the same rule. Nothing is pre-filled by the game. */
+  var plan = JSON.parse(JSON.stringify(FAKE.proposal)); var locks = {}; var demoStep = 0;
+  var inbox = JSON.parse(JSON.stringify(FAKE.inbox)); var dealDraft = { to: null, type: null, price: 8000 };
+  if (Q.locks === 'all') MEMBERS.forEach(function (m) { locks[m.name] = true; });
+  if (Q.locks === 'others') MEMBERS.forEach(function (m) { if (m.name !== me.name) locks[m.name] = true; });
+  function owner(section) { return MEMBERS.filter(function (m) { return FAKE.roles[m.role].covers.indexOf(section) >= 0; })[0]; }
+  var SECTIONS = ['herd', 'bank', 'scout', 'deals', 'paddle'];
+  function setPlan(section, fn, who) {
+    fn(plan[section]); plan[section].by = who; plan[section].ago = 'now';
+    if (Object.keys(locks).length) { locks = {}; House.toast((who === me.name ? 'You' : who) + ' changed the plan. Locks reset.'); }
+  }
+  function lockedCount() { return MEMBERS.filter(function (m) { return locks[m.name]; }).length; }
+  function committed() { return lockedCount() === MEMBERS.length; }
+  function cullLabel(k) { var c = FAKE.culls.filter(function (x) { return x.key === k; })[0]; return c ? c.label.toLowerCase() : k; }
+  function dealType(k) { return FAKE.dealTypes.filter(function (x) { return x.key === k; })[0]; }
+  R.prepare = function () {
+    var r = FAKE.ranch, w = FAKE.world, lots = FAKE.lots, unset = '<span class="mute">not set</span>';
+    function summary(k) {
+      var p = plan[k];
+      if (k === 'herd') return (p.size ? '<b>' + ({ destock: 'Destock −15%', hold: 'Hold herd', grow: 'Grow +15%' })[p.size] + '</b>' : unset) + ' · cull for ' + (p.cull ? cullLabel(p.cull) : unset);
+      if (k === 'bank') { var lines = plan.scout.watch.filter(function (n) { return p.caps[n]; }).length; return (p.loan ? '<b>' + ({ repay: 'Repay', hold: 'No loan', borrow: 'Borrow $500k' })[p.loan] + '</b>' : unset) + ' · hire ' + (p.hire === null ? unset : '+' + p.hire) + ' · ' + (p.tech.length ? p.tech.join(', ') : 'no tech') + ' · spend lines ' + (plan.scout.watch.length ? lines + ' of ' + plan.scout.watch.length : '—'); }
+      if (k === 'scout') return (p.watch.length ? '<b>study lots ' + p.watch.join(', ') + '</b>' : unset) + ' · vet ' + (p.vet.length ? 'lots ' + p.vet.join(', ') : 'none');
+      if (k === 'deals') { var pend = inbox.filter(function (d) { return p.accepted.indexOf(d.id) < 0 && p.declined.indexOf(d.id) < 0; }).length; return '<b>' + p.offers.length + ' offer' + (p.offers.length === 1 ? '' : 's') + ' out</b> · ' + p.accepted.length + ' accepted · ' + (pend ? pend + ' waiting' : 'inbox clear'); }
+      return '<b>' + PADDLE.name + '</b> holds the paddle · nothing to set';
+    }
+    function by(section) { var p = plan[section]; return p.by ? (p.by === me.name ? 'you' : p.by) + ' · ' + p.ago : ''; }
+    function lotRow(l, i) {
+      var p = plan.scout, watched = p.watch.indexOf(l.lot) >= 0, vet = p.vet.indexOf(l.lot) >= 0;
+      return '<div class="lotrow' + (watched ? ' on' : '') + '"><img src="' + photo(i) + '" alt=""><div class="t"><b>' + l.name + '</b><span>' + I('beef') + '$B ' + l.b + ' · ' + l.tier + ' · guide ' + money(l.guide[1]) + '</span></div>' +
+        '<button class="tg' + (watched ? ' sel' : '') + '" data-watch="' + l.lot + '" aria-label="study">' + I('eye') + '</button>' +
+        '<button class="tg' + (vet ? ' sel' : '') + '" data-vet="' + l.lot + '" aria-label="vet check"' + (!vet && p.vet.length >= 2 ? ' disabled' : '') + '>' + I('vet') + '</button></div>';
+    }
+    function view(section) {
+      var p = plan[section];
+      if (section === 'herd') return field('Herd size', 'land', seg('size', [['destock', 'down', 'Destock', '−15%'], ['hold', 'hold', 'Hold', r.herd.toLocaleString()], ['grow', 'up', 'Grow', '+15%']], p.size), by('herd')) +
+        field('Cull for', 'cull', '<div class="optrows" data-chips="cull">' + FAKE.culls.map(function (c) { return '<div class="optrow"><button data-v="' + c.key + '" class="' + (p.cull === c.key ? 'sel' : '') + '">' + I(c.icon) + c.label + '</button>' + info('cull_' + c.key) + '</div>'; }).join('') + '</div>');
+      if (section === 'bank') return field('Loan', 'equity', seg('loan', [['repay', 'down', 'Repay'], ['hold', 'hold', 'None', money(r.debt)], ['borrow', 'up', 'Borrow', '$500k']], p.loan), by('bank')) +
+        field('Hire', 'crew', seg('hire', [[0, 'hold', '+0'], [1, 'hand', '+1', '$31k/yr'], [2, 'hand', '+2', '$62k/yr']], p.hire)) +
+        field('Tech', null, chips('tech', [['water', 'water', 'Water $40k'], ['vfence', 'land', 'V-fence $28k'], ['dogs', 'tech', 'Dogs $8k'], ['genomic', 'dna', 'Genomic $12k']], p.tech, true)) +
+        (plan.scout.watch.length ? '<span class="k">Spending line per lot' + info('spend') + '</span>' + plan.scout.watch.map(function (n) {
+          var l = lots[n - 1], cap = p.caps[n] || l.guide[1];
+          return '<div class="card stake" data-cap="' + n + '"><div class="readout"><span><img class="thumb" src="' + photo(n - 1) + '" alt=""><b>lot ' + n + '</b> · ' + l.name + '</span><span class="money' + (p.caps[n] ? '' : ' mute') + '">' + (p.caps[n] ? money(cap) : 'not set') + '</span></div>' +
+            '<input type="range" min="' + l.guide[0] + '" max="' + Math.round(l.guide[1] * 1.4) + '" step="500" value="' + cap + '"><div class="scale"><span>' + money(l.guide[0]) + '</span><b>guide ' + money(l.guide[1]) + '</b><span>' + money(l.guide[1] * 1.4) + '</span></div></div>';
+        }).join('') : '<div class="card quiet center"><span class="k">spending lines appear once the ' + (N === 5 ? 'Scout' : 'Buyer') + ' studies a lot</span></div>');
+      if (section === 'scout') return field('The lots', 'vet', '<p class="lead">' + I('eye') + ' study a lot · ' + I('vet') + ' vet check, $1.5k, two a year</p><div class="lots">' + lots.map(lotRow).join('') + '</div>', by('scout'));
+      if (section === 'deals') {
+        var pend = inbox.filter(function (d) { return p.accepted.indexOf(d.id) < 0 && p.declined.indexOf(d.id) < 0; });
+        return field('Inbox', 'deals', !pend.length ? '<div class="card quiet center"><span class="k">' + I('check') + ' inbox clear · ' + p.accepted.length + ' accepted · ' + p.declined.length + ' declined</span></div>' : '<div class="deals">' + inbox.map(function (d) {
+          var t = dealType(d.type), acc = p.accepted.indexOf(d.id) >= 0, dec = p.declined.indexOf(d.id) >= 0;
+          return '<div class="deal' + (dec ? ' off' : '') + '"><span class="who">' + I('handshake') + d.from + '</span><span class="what">' + I(t.icon) + t.label + '<small>' + d.line + '</small></span>' +
+            (acc ? '<span class="pill ink">accept · locks</span>' : dec ? '<span class="pill">declined</span>' : '<span class="yn"><button data-acc="' + d.id + '">' + I('check') + '</button><button data-dec="' + d.id + '">' + I('x') + '</button></span>') + '</div>';
+        }).join('') + '</div>', by('deals')) +
+        field('Propose a deal', null, '<div class="card dealform"><span class="k">to</span>' + chips('dealto', FAKE.rivals.map(function (t) { return [t, 'team', t]; }), [dealDraft.to]) +
+          '<span class="k">deal</span><div class="seg four" data-seg="dealtype">' + FAKE.dealTypes.map(function (t) { return '<button data-v="' + t.key + '" class="' + (dealDraft.type === t.key ? 'sel' : '') + '">' + I(t.icon) + t.label.replace('Co-fund tech', 'Co-fund').replace('Share a straw', 'Straw').replace('Sell a bull', 'Bull').replace('Embryo share', 'Embryo') + '</button>'; }).join('') + '</div>' +
+          (dealDraft.type === 'semen_split' ? '<span class="k">terms</span><p class="lead">split one straw 50/50, each pays half</p>' : dealDraft.type === 'infra_coop' ? '<span class="k">terms</span><p class="lead">each outfit pays 60% of the solo cost · same region only</p>' : '<div class="stake"><div class="readout"><span class="k">' + (dealDraft.type === 'bull_trade' ? 'they pay you' : 'you pay them') + '</span><span class="money" id="dealprice">' + money(dealDraft.price) + '</span></div><input type="range" id="dealrange" min="1000" max="30000" step="500" value="' + dealDraft.price + '"></div>') +
+          '<button class="btn block" id="addoffer"' + (dealDraft.to && dealDraft.type ? '' : ' disabled') + '>' + I('handshake') + 'Add offer to the plan</button></div>' +
+          (p.offers.length ? '<div class="deals">' + p.offers.map(function (o, i) { var t = dealType(o.type); return '<div class="deal"><span class="who">' + I('handshake') + o.to + '</span><span class="what">' + I(t.icon) + t.label + '<small>' + o.line + '</small></span><span class="yn"><button data-rm="' + i + '" aria-label="remove">' + I('x') + '</button></span></div>'; }).join('') + '</div>' : ''));
+      }
+      return '<div class="card quiet center"><span class="k">' + I('paddle') + ' you hold the paddle at the sale · study the bulls on the screen, then lock</span></div>';
+    }
+    var mineSet = COVERS.every(function (k) { var p = plan[k];
+      return k === 'herd' ? !!(p.size && p.cull) : k === 'bank' ? !!(p.loan && p.hire !== null) && plan.scout.watch.every(function (n) { return p.caps[n]; })
+        : k === 'scout' ? p.watch.length > 0 : k === 'deals' ? inbox.every(function (d) { return p.accepted.indexOf(d.id) >= 0 || p.declined.indexOf(d.id) >= 0; }) : true; });
+    var cnt = lockedCount(), all = committed();
+    app.innerHTML = top(1) + switcher() + path('prepare') +
+      '<main class="play"><h2>' + I('list') + 'Plan year 1<small>' + r.name + ' · ' + FAKE.counties.filter(function (c) { return c.id === r.county; })[0].name + '</small></h2>' + (COVERS.indexOf('scout') >= 0 ? world(w) : '') +
+      COVERS.map(view).join('') +
+      '<div class="card plan"><div class="hd"><span class="k">' + I('team') + ' team plan</span><span class="k">' + (all ? 'committed' : cnt + ' of ' + MEMBERS.length + ' locked') + '</span></div>' +
+      SECTIONS.map(function (k) {
+        var o = owner(k);
+        return '<div class="ln' + (COVERS.indexOf(k) >= 0 ? ' me' : '') + '">' + I(FAKE.roles[o.role].icon) + '<span>' + summary(k) + (plan[k].by ? '<small>' + by(k) + '</small>' : '') + '</span></div>';
+      }).join('') +
+      '<div class="locks">' + MEMBERS.map(function (m) { return '<span class="lk' + (locks[m.name] ? ' on' : '') + (m.name === me.name ? ' me' : '') + '"><i>' + m.name[0] + '</i>' + m.name + '</span>'; }).join('') + '</div></div></main>' +
+      strip(r) + actions(all ? '<button class="btn block lg" disabled>' + I('check') + 'Committed · sale opens at 7:40</button>'
+        : locks[me.name] ? '<button class="btn block lg" disabled>' + I('lock') + 'Locked · waiting on ' + (MEMBERS.length - cnt) + '</button>'
+        : '<button class="btn act lg" id="lock"' + (mineSet ? '' : ' disabled') + '>' + I('lock') + 'Lock my plan</button>');
+    $$('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.parentNode.getAttribute('data-seg'), v = b.getAttribute('data-v'); if (/^\d+$/.test(v)) v = +v;
+        if (name === 'dealtype') { dealDraft.type = v; R.prepare(); return; }
+        var map = { size: ['herd', 'size'], loan: ['bank', 'loan'], hire: ['bank', 'hire'] }[name];
+        setPlan(map[0], function (p) { p[map[1]] = v; }, me.name); R.prepare();
+      });
+    });
+    $$('.chips button, .optrows button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.closest('[data-chips]').getAttribute('data-chips'), v = b.getAttribute('data-v');
+        if (name === 'dealto') { dealDraft.to = v; R.prepare(); return; }
+        if (name === 'cull') setPlan('herd', function (p) { p.cull = v; }, me.name);
+        if (name === 'tech') setPlan('bank', function (p) { var i = p.tech.indexOf(v); i >= 0 ? p.tech.splice(i, 1) : p.tech.push(v); }, me.name);
+        R.prepare();
+      });
+    });
+    $$('[data-watch]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-watch'); setPlan('scout', function (p) { var j = p.watch.indexOf(n); j >= 0 ? p.watch.splice(j, 1) : p.watch.push(n); p.watch.sort(); }, me.name); R.prepare(); }); });
+    $$('[data-vet]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-vet'); setPlan('scout', function (p) { var j = p.vet.indexOf(n); j >= 0 ? p.vet.splice(j, 1) : p.vet.push(n); p.vet.sort(); }, me.name); R.prepare(); }); });
+    $$('[data-acc]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-acc'); setPlan('deals', function (p) { p.accepted.push(id); }, me.name); R.prepare(); }); });
+    $$('[data-dec]').forEach(function (b) { b.addEventListener('click', function () { var id = b.getAttribute('data-dec'); setPlan('deals', function (p) { p.declined.push(id); }, me.name); R.prepare(); }); });
+    $$('[data-rm]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.getAttribute('data-rm'); setPlan('deals', function (p) { p.offers.splice(i, 1); }, me.name); R.prepare(); }); });
+    var dr = $('#dealrange'); if (dr) dr.addEventListener('input', function () { dealDraft.price = +dr.value; $('#dealprice').textContent = money(+dr.value); });
+    var ao = $('#addoffer'); if (ao) ao.addEventListener('click', function () {
+      var t = dealType(dealDraft.type), line = t.terms === 'price' ? (dealDraft.type === 'bull_trade' ? 'they pay ' : 'you pay ') + money(dealDraft.price) : t.terms === 'split' ? '50/50 on one straw' : '60% each of the solo cost';
+      setPlan('deals', function (p) { p.offers.push({ to: dealDraft.to, type: dealDraft.type, line: line }); }, me.name); dealDraft = { to: null, type: null, price: 8000 }; House.toast('Offer added. It goes out when the team locks.'); R.prepare();
+    });
+    $$('[data-cap] input').forEach(function (inp) {
+      inp.addEventListener('input', function () { $('.money', inp.parentNode).textContent = money(+inp.value); $('.money', inp.parentNode).classList.remove('mute'); });
+      inp.addEventListener('change', function () { var n = +inp.parentNode.getAttribute('data-cap'); setPlan('bank', function (p) { p.caps[n] = +inp.value; }, me.name); R.prepare(); });
+    });
+    var lk = $('#lock'); if (lk) lk.addEventListener('click', function () { locks[me.name] = true; House.toast('Locked. Waiting on the others.'); R.prepare(); demo(); });
+  };
+  /* faked teammates: others lock, one changes the plan (locks reset), then all lock */
+  function demo() {
+    if (Q.locks || Q.still) return;
+    var others = MEMBERS.filter(function (m) { return m.name !== me.name; });
+    if (demoStep === 0) {
+      demoStep = 1;
+      others.forEach(function (m, i) { setTimeout(function () { if (!locks[me.name] || i >= others.length - 1) return; locks[m.name] = true; House.toast(m.name + ' locked.'); R.prepare(); }, 2500 * (i + 1)); });
+      setTimeout(function () { var last = others[others.length - 1]; setPlan('herd', function (p) { p.size = 'grow'; }, last.name); R.prepare(); }, 2500 * others.length + 1500);
+    } else {
+      others.forEach(function (m, i) { setTimeout(function () { locks[m.name] = true; if (committed()) House.toast('All locked. Plan committed.'); R.prepare(); }, 1500 * (i + 1)); });
+    }
+  }
+
+  /* trial: the phone is bet-only. Price, funds, the paddle's buttons. Every other phone
+     sees the price and funds and taps GO / HOLD / STOP for the paddle; the Dealmaker adds
+     the standings strip, the Scout a whisper line. The lot itself is on the projector. */
+  var A = null, myChip = null, chipsOf = {}, overOk = null;
+  R.trial = function () {
+    var r = FAKE.ranch;
+    if (!A) { A = new Auction({ lots: FAKE.lots, rivals: FAKE.rivals, preset: Q.bid || 'out' }); A.start(); }
+    var l = A.lot(), mine = A.who === A.me;
+    var spent = Object.keys(A.won).reduce(function (s, k) { return s + A.won[k]; }, 0), cash = r.cash - spent;
+    var state = A.state === 'sold' ? '<div class="state sold">' + (mine ? I('check') + ' Sold to you · ' + money(A.high) : 'Sold to ' + A.who) + '</div>'
+      : A.state === 'done' ? '<div class="state sold">Sale over</div>'
+      : !A.who ? '<div class="state">Opening · no bids yet</div>'
+      : mine ? '<div class="state win">' + I('check') + ' You\'re winning</div>' : '<div class="state out">Outbid by ' + A.who + '</div>';
+    var others = MEMBERS.filter(function (m) { return m.name !== me.name; });
+    var extra = '';
+    if (HOLDS_PADDLE) extra = '<div class="dots">' + others.map(function (m) { var c = chipsOf[m.name]; return '<span class="dot' + (c ? ' ' + c : '') + '"><i>' + m.name[0] + '</i>' + (c ? c.toUpperCase() : '·') + '</span>'; }).join('') + '<span class="k">' + info('chips') + '</span></div>';
+    else {
+      extra = '<div class="chipbtns">' + ['go', 'hold', 'stop'].map(function (c) { return '<button data-chip="' + c + '" class="' + c + (myChip === c ? ' sel' : '') + '">' + I(c === 'go' ? 'up' : c === 'hold' ? 'hold' : 'x') + c.toUpperCase() + '</button>'; }).join('') + '</div>';
+      if (ROLE === 'dealmaker' || ROLE === 'partner') extra += '<div class="card standings"><span class="k">' + I('eye') + ' who has room</span>' + [FAKE.team.name].concat(FAKE.rivals).map(function (t) {
+        var c = t === FAKE.team.name ? cash : FAKE.rivalCash[t], won = Object.keys(A.sold).filter(function (k) { return A.sold[k].who === t; }).length;
+        return '<div class="row' + (t === A.who ? ' hot' : '') + '"><b>' + t + '</b><span>' + I('cash') + money(c) + '</span><span>' + I('bull') + won + '</span></div>';
+      }).join('') + '</div>';
+      if (ROLE === 'scout') extra += '<form class="whisper" id="whisper"><input placeholder="whisper to ' + PADDLE.name + '…" maxlength="40"><button class="btn" type="submit">' + I('eye') + '</button></form>';
+    }
+    app.innerHTML = top(1) + switcher() + path('trial') +
+      '<main class="play bet"><span class="k">' + I('bull') + ' lot ' + l.lot + ' of ' + FAKE.lots.length + ' · watch the screen</span>' +
+      '<div class="price"><span class="k">high bid</span><b class="high">' + money(A.high) + '</b><span class="who">' + (A.who ? (mine ? 'yours' : A.who) : '—') + '</span></div>' +
+      '<div class="timer ring big' + (A.left <= 10 ? ' low' : '') + '" style="--v:' + (A.left / A.secs).toFixed(3) + '"><span>' + A.left + '</span></div>' + state +
+      '<div class="funds"><span class="k">' + I('cash') + ' team cash</span><b class="money">' + money(cash) + '</b><div class="meter thin" style="--v:' + Math.max(0, (cash - A.high - A.inc) / r.cash).toFixed(2) + '"><i></i></div><span class="k">' + money(cash - A.high - A.inc) + ' after the next bid · ' + I('bull') + ' ' + (r.bulls + Object.keys(A.won).length) + ' of ' + r.bullsNeed + ' bulls</span></div>' +
+      extra +
+      (HOLDS_PADDLE ? '<div class="incs">' + [500, 1000, 2500].map(function (n) { return '<button data-inc="' + n + '" class="' + (A.inc === n ? 'sel' : '') + '">+' + money(n) + '</button>'; }).join('') + '</div>' : '') + '</main>' +
+      actions(HOLDS_PADDLE ? '<button class="btn act lg" id="bid"' + (A.state !== 'open' ? ' disabled' : '') + '>' + I('paddle') + 'Bid ' + money(A.high + A.inc) + '</button>'
+        : '<button class="btn block lg" disabled>' + I('paddle') + PADDLE.name + ' holds the paddle</button>');
+    $$('[data-inc]').forEach(function (b) { b.addEventListener('click', function () { A.inc = +b.getAttribute('data-inc'); R.trial(); }); });
+    var bid = $('#bid'); if (bid) bid.addEventListener('click', function () {
+      var line = plan.bank.caps[l.lot] || FAKE.suggested.paddle.caps[l.lot], next = A.high + A.inc;
+      if (line && next > line && overOk !== l.lot + ':' + next) { overOk = l.lot + ':' + next; bid.classList.add('over'); bid.innerHTML = I('paddle') + 'Over the line (' + money(line) + ') · tap again'; House.toast('Over the Banker line. Tap again to bid.', 'down'); return; }
+      overOk = null; if (A.bid()) R.trial();
+    });
+    $$('[data-chip]').forEach(function (b) { b.addEventListener('click', function () { myChip = b.getAttribute('data-chip'); House.toast(myChip.toUpperCase() + ' sent to ' + PADDLE.name); R.trial(); }); });
+    var wf = $('#whisper'); if (wf) wf.addEventListener('submit', function (e) { e.preventDefault(); var v = $('input', wf).value.trim(); if (v) { House.toast('Whispered: ' + v); $('input', wf).value = ''; } });
+  };
+  function wireAuction() {
+    A.on(function (type, d) {
+      if (type === 'tick') {
+        var t = $('.timer.ring'); if (t) { $('span', t).textContent = A.left; t.style.setProperty('--v', (A.left / A.secs).toFixed(3)); t.classList.toggle('low', A.left <= 10); }
+        if (HOLDS_PADDLE && !Q.still && Math.random() < 0.25) { var o = MEMBERS.filter(function (m) { return m.name !== me.name; }); var m = o[Math.floor(Math.random() * o.length)]; chipsOf[m.name] = ['go', 'hold', 'stop'][Math.floor(Math.random() * 3)]; R.trial(); }
+        return;
+      }
+      if (type === 'bid' && d.outbidMe) House.toast('Outbid by ' + d.who);
+      if (type === 'sold') House.toast(d.mine ? 'Sold to you: ' + d.lot.name + ' ' + money(d.amount) : 'Sold to ' + d.who, d.mine ? 'down' : '');
+      if (type === 'done') House.toast('Sale over. Year 1 runs.');
+      R.trial();
+    });
+  }
+
+  R.reward = function () {
+    var x = FAKE.result, r = FAKE.ranch;
+    app.innerHTML = top(1) + path('reward') +
+      '<main class="play"><h2>' + I('trophy') + 'Year 1 result</h2>' +
+      '<div class="result"><div class="ring"><span class="k">Year 1</span><span class="n"></span><span class="pct"></span></div><p class="why"></p></div>' +
+      '<div class="deltas">' + [['cash', 'equity', x.equity, x.equityDelta, true], ['beef', '$Beef', x.beef, x.beefDelta], ['cow', 'herd', x.herd, x.herdDelta], ['rep', 'rep', x.rep, x.repDelta]].map(function (d) {
+        var ch = d[3] === 0 ? 'no change' : (d[3] > 0 ? '+' : '−') + (d[4] ? money(Math.abs(d[3])) : Math.abs(d[3]));
+        return '<div class="d">' + I(d[0]) + '<b>' + (d[4] ? money(d[2]) : d[2]) + '</b><span class="k">' + d[1] + '</span><span class="ch' + (d[4] && d[3] ? (d[3] > 0 ? ' up' : ' down') : '') + '">' + ch + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="card objective compact"><div class="seal">' + I('dna', 'lg') + '</div><div><h3>Elite Genetics</h3><span class="lead">genetics +6 moved you up two places</span></div></div></main>' +
+      strip({ cash: r.cash + x.cashDelta, herd: x.herd, bulls: 2, bullsNeed: r.bullsNeed, hands: 5, handsNeed: r.handsNeed, rep: x.rep }, { rep: x.repDelta }) +
+      actions('<button class="btn act lg" id="go">' + I('loop') + 'See the standings</button>');
+    House.result($('.result'), { round: 1, delta: x.cashDelta, pct: x.pct, why: x.why, compact: true });
+    $('#go').addEventListener('click', function () { location.search = qs({ s: 'return' }); });
+  };
+
+  R['return'] = function () {
+    var r = FAKE.ranch, x = FAKE.result, w2 = FAKE.world2;
+    app.innerHTML = top(1) + path('return') +
+      '<main class="play"><h2>' + I('loop') + 'Standings<small>after year 1</small></h2>' +
+      '<div class="rank"><div class="r hd"><span></span><span></span><span class="sym">$Beef · herd</span><span class="k">equity' + info('equity') + '</span></div>' + FAKE.standings.map(function (t, i) {
+        return '<div class="r' + (t.me ? ' me' : '') + '"><span class="pos">' + (i + 1) + '</span><span class="nm">' + t.team + '</span><span class="sym">' + I('beef') + t.beef + ' ' + I('cow') + (t.herd / 1000).toFixed(1) + 'k</span><span class="eq">' + money(t.equity) + '</span></div>';
+      }).join('') + '</div>' +
+      '<span class="k">' + I('bell') + ' year 2 calls</span>' + world(w2) +
+      '<div class="card next">' + I('drought') + '<div><b>Severe drought, rates up.</b><br><span class="lead">Feed costs climb; the Banker sets the loan line first.</span></div></div></main>' +
+      strip({ cash: r.cash + x.cashDelta, herd: x.herd, bulls: 2, bullsNeed: r.bullsNeed, hands: 5, handsNeed: r.handsNeed, rep: x.rep }) +
+      actions('<button class="btn act lg" id="go">' + I('list') + 'Plan year 2</button>');
+    $('#go').addEventListener('click', function () { location.search = qs({ s: 'prepare' }); });
+  };
+
+  R.ended = function () {
+    var f = FAKE.final;
+    app.innerHTML = top(5, '<span></span>') +
+      '<main class="play"><p class="title-art center" style="font-size:var(--t4)">Sold out<small>five years · ' + FAKE.team.name + '</small></p>' +
+      '<div class="result"><div class="ring"><span class="k">Final</span><span class="n">' + f.place + '<small style="font-size:.4em"> of ' + f.of + '</small></span><span class="pct">' + money(f.equity) + ' equity</span></div><p class="why">Bought the genetics early and kept the crew whole. The drought year cost the most.</p></div>' +
+      '<div class="deltas"><div class="d">' + I('cash') + '<b>' + money(f.equity) + '</b><span class="k">equity</span><span class="ch up">+' + money(f.equityDelta) + '</span></div><div class="d">' + I('beef') + '<b>' + f.beef + '</b><span class="k">$Beef</span><span class="ch">+33</span></div><div class="d">' + I('cow') + '<b>' + f.herd.toLocaleString() + '</b><span class="k">herd</span><span class="ch">+210</span></div><div class="d">' + I('bull') + '<b>' + f.bulls + '</b><span class="k">bulls</span><span class="ch">bought</span></div></div></main>' +
+      actions('<button class="btn quiet">Replay</button><button class="btn act">Debrief</button>');
+  };
+
+  /* ---------- boot ---------- */
+  Icons.inject();
+  (R[S] || R.call)();
+  if (S === 'trial' && A) wireAuction();
+  if (S === 'prepare' && !Q.locks && !Q.still) setTimeout(function () { if (!plan.herd.cull && COVERS.indexOf('herd') < 0) { setPlan('herd', function (p) { p.cull = 'genetics'; }, 'Luis'); House.toast('Luis set cull → Better calves'); R.prepare(); } }, 6000);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.info') : null; if (b) { e.stopPropagation(); sheet(b.getAttribute('data-g')); return; }
+    var rl = e.target.closest ? e.target.closest('[data-role]') : null; if (rl) { var i = MEMBERS.indexOf(me), n = MEMBERS[(i + 1) % MEMBERS.length].role; location.search = qs({ role: n, bid: Q.bid, locks: Q.locks }); }
+  });
+})();
+</script>
+</body>
+</html>
